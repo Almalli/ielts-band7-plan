@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>خطة دورة الآيلتس المتكاملة Band 7+ — شهران من اليوم</title>
+<meta name="description" content="خطة دراسة دورة IELTS Band 7+ Complete Prep Course خلال شهرين: من 11 ديسمبر 2026 إلى 11 فبراير 2027 — شرح كل قسم وتوزيع أسبوعي مع تتبع تقدم.">
+<style>
+:root{--primary:#7c3aed;--primary-dark:#5b21b6;--bg:#f6f4fb;--card:#fff;--text:#1f2937;--muted:#6b7280;--border:#e5e1f0;--green:#059669}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+#toTop{position:fixed;left:16px;bottom:16px;z-index:50;width:46px;height:46px;border-radius:50%;border:none;background:var(--primary);color:#fff;font-size:1.35rem;cursor:pointer;box-shadow:0 4px 14px rgba(91,33,182,.35);display:none;align-items:center;justify-content:center}
+#toTop.show{display:flex}
+#toTop:active{transform:scale(.92)}
+body{font-family:"Segoe UI",Tahoma,"Noto Sans Arabic",Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.85}
+.container{max-width:1050px;margin:0 auto;padding:0 16px}
+header{background:linear-gradient(135deg,var(--primary-dark),var(--primary));color:#fff;padding:36px 0 28px;text-align:center}
+header h1{font-size:1.65rem;margin-bottom:6px}
+header .sub{opacity:.92;font-size:1.02rem}
+.stats{display:flex;flex-wrap:wrap;justify-content:center;gap:9px;margin-top:14px}
+.stat{background:rgba(255,255,255,.16);border-radius:10px;padding:5px 13px;font-size:.88rem}
+.dates{margin-top:13px;font-weight:700;font-size:1.03rem}
+.btn-course{display:inline-block;margin-top:15px;background:#fff;color:var(--primary-dark);padding:9px 26px;border-radius:99px;text-decoration:none;font-weight:700;box-shadow:0 3px 10px rgba(0,0,0,.22)}
+.progress-wrap{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:13px 18px;margin:20px 0;position:sticky;top:8px;z-index:10;box-shadow:0 4px 14px rgba(90,60,160,.10)}
+.progress-head{display:flex;justify-content:space-between;align-items:center;font-weight:700;margin-bottom:7px;flex-wrap:wrap;gap:6px}
+.bar{height:12px;background:#ece7f8;border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--green),#10b981);border-radius:99px;transition:width .35s}
+.reset{background:none;border:1px solid var(--border);border-radius:8px;padding:3px 12px;font-size:.8rem;cursor:pointer;color:var(--muted);font-family:inherit}
+h2.part{margin:30px 0 6px;font-size:1.25rem;color:var(--primary-dark);border-right:5px solid var(--primary);padding-right:10px}
+h2.part small{color:var(--muted);font-size:.8rem;font-weight:400}
+.card{background:var(--card);border:1px solid var(--border);border-radius:13px;padding:14px 16px;margin:11px 0;transition:box-shadow .2s}
+.card:hover{box-shadow:0 4px 14px rgba(90,60,160,.09)}
+.card h3{font-size:1.05rem;color:var(--primary-dark);display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.card .num{background:var(--primary);color:#fff;border-radius:8px;font-size:.8rem;padding:1px 9px;flex:none}
+.card .en{color:var(--muted);font-size:.78rem;font-weight:400}
+.card .dur{color:var(--muted);font-size:.78rem;margin-right:auto;background:#f3f0fa;border-radius:7px;padding:1px 8px}
+.lines{margin:8px 0 10px;padding:0}
+.lines li{margin:2px 0 2px 18px;font-size:.94rem}
+.done-lbl{display:inline-flex;align-items:center;gap:7px;font-size:.85rem;color:var(--muted);cursor:pointer;user-select:none}
+.done-lbl input{width:17px;height:17px;accent-color:var(--green);cursor:pointer}
+.card.done{border-color:#a7f3d0;background:#f0fdf4}
+.card.done h3{text-decoration:line-through;color:#9ca3af}
+.weeks-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px;margin:14px 0}
+.week{background:var(--card);border:1px solid var(--border);border-radius:13px;padding:14px 16px;position:relative}
+.week h3{color:var(--primary-dark);font-size:1rem;margin-bottom:2px}
+.week .rng{font-size:.8rem;color:var(--muted)}
+.week ul{margin:8px 0 0;padding:0;list-style:none}
+.week li{font-size:.88rem;padding:3px 0;border-bottom:1px dashed #eee6f7}
+.week li:last-child{border-bottom:none}
+.week .hrs{position:absolute;top:12px;left:14px;background:#ede9fe;color:var(--primary-dark);border-radius:8px;padding:1px 9px;font-size:.78rem;font-weight:700}
+.badge{display:inline-block;font-size:.72rem;border-radius:7px;padding:1px 8px;margin-right:6px;vertical-align:middle}
+.badge.now{background:#fef3c7;color:#92400e}
+.badge.past{background:#e5e7eb;color:#6b7280}
+.badge.future{background:#dbeafe;color:#1e40af}
+.note{background:#fff7e0;border:1px solid #e8c96a;border-radius:10px;padding:10px 14px;font-size:.9rem;margin:14px 0}
+footer{text-align:center;margin:34px 0 20px;color:var(--muted);font-size:.85rem}
+footer a{color:var(--primary-dark)}
+@media(max-width:640px){header h1{font-size:1.3rem}.progress-wrap{position:static}#toTop{left:12px;bottom:12px}}
+</style>
+</head>
+<body>
+<header>
+<div class="container">
+<h1>🎓 خطة دورة الآيلتس المتكاملة Band 7+</h1>
+<p class="sub">IELTS Band 7+ Complete Prep Course — Keino Campbell, Esq.</p>
+<div class="stats">
+<span class="stat">35 قسمًا • 485 محاضرة</span>
+<span class="stat">⏱️ 97 ساعة و28 دقيقة</span>
+<span class="stat">⭐ 4.6 (49,578 تقييمًا)</span>
+<span class="stat">👥 271,754 طالبًا</span>
+</div>
+<p class="dates">📅 الخطة: من الجمعة 11 ديسمبر 2026 إلى الجمعة 11 فبراير 2027 — شهران (9 أسابيع)</p>
+<a class="btn-course" href="https://www.udemy.com/course/ielts-band-7-preparation-course/" target="_blank" rel="noopener">الدورة على يوديمي ←</a>
+</div>
+</header>
+
+<div class="container">
+<div class="progress-wrap">
+<div class="progress-head">
+<span>تقدّمك في الخطة: <b id="pct">0%</b> <small id="cnt" style="color:var(--muted)"></small></span>
+<button class="reset" onclick="resetAll()">إعادة تعيين التقدم ↺</button>
+</div>
+<div class="bar"><i id="barFill"></i></div>
+</div>
+
+<h2 class="part">أولًا: أقسام الدورة — شرح كل قسم بثلاثة أسطر <small>(اضغط ✔ لتسجيل الإنجاز)</small></h2>
+<div id="parts"></div>
+
+<h2 class="part">ثانيًا: الجدول الأسبوعي — الأقسام على الأسابيع</h2>
+<div class="note">💡 المتوسط اليومي ~1.5–2 ساعة مع اختبار أسبوعي مقاس بالنطاقات. الأقسام الاختيارية (16، 23، 25، 27، 35) تُحذف وقت الضغط، ولمن امتحانه General يستبدل أسبوعا القراءة (6 و7) بالأقسام 18–22 وقسم 26 للرسائل مكان Task 1.</div>
+<div class="weeks-grid" id="weeks"></div>
+
+<footer>
+<p>مصدر المحتوى: صفحة الدورة الرسمية على يوديمي —
+<a href="https://www.udemy.com/course/ielts-band-7-preparation-course/" target="_blank" rel="noopener">udemy.com/course/ielts-band-7-preparation-course</a></p>
+<p>يُحفظ تقدّمك تلقائيًا في هذا المتصفح • الخطة من 11 ديسمبر 2026 إلى 11 فبراير 2027</p>
+</footer>
+</div>
+
+<script>
+const PARTS=[
+{t:"الجزء 1 — التأسيس والتشخيص",s:[
+{n:1,t:"نظرة عامة على الدورة",en:"General Overview",d:"5 محاضرات • 15 د",L:["لماذا تأخذ هذه الدورة Best Seller لثماني سنوات: إرشاد أستاذ جامعي، واختبارات مدمجة، ودروس جماعية مباشرة شهرية.","خريطة المنهج وخُطتا دراسة جاهزتان داخل مرفقين — حمّلهما قبل أي شيء واعرف مسارك.","الكتب المعتمدة: كامبريدج آيلتس 7–19، مع ميزة جديدة: محاكاة اختبار التحدث بالذكاء الاصطناعي (Role Plays)."]},
+{n:2,t:"معلومات أساسية عن الاختبار",en:"Exam Basic Information",d:"4 محاضرات • 14 د",L:["بنية الاختبار وأقسامه الأربعة: ماذا يُطلب في الاستماع والقراءة والكتابة والتحدث.","تنبيه رسمي حول التحديث المزعوم لformat امتحان 2026 وتوضيحه.","الفرق بين الأكاديمي والعام والاختبار الرقمي مقابل الورقي: المحتوى واحد والأدوات مختلفة، مع منشورَي إدارة قلق الاختبار وأفضل مهارات الدراسة."]},
+{n:3,t:"اختبارات التشخيص (قواعد ومفردات)",en:"Diagnostic Tests",d:"5 محاضرات • 2 د",L:["اختبار تشخيصي للقواعد يحدد ثغراتك النحوية، واختبار مستويات المفردات الأكاديمية (AWL) لقياس حصيلتك.","مصادر موثوقة للقواعد والمفردات مع أربع روابط لقائمة الكلمات الأكاديمية وتمارينها.","اختبار المستوى CEFR ‏(A1–C2) هو الحكم: كلما ارتفع مستواك الحقيقي طبقّت الاستراتيجيات بنجاح — وهذا أساس قرار الخطة."]},
+]},
+{t:"الجزء 2 — الاستماع: الأساس والأقسام الأربعة",s:[
+{n:4,t:"أساسيات قسم الاستماع",en:"Listening Basics",d:"5 محاضرات • 28 د",L:["بنية الاستماع: أربعة أقسام و40 سؤالًا و40 دقيقة، مع فروق وقت نقل الإجابات بين الورقي والكمبيوتر.","أنواع الأسئلة (اختيار وفراغ) واستراتيجيتها، ونصائح رفع النطاق، ومقال تقوية الاستماع العام.","قائمة تهجئة IELTS (أسماء/تواريخ/أكواد بريدية) نقاط مجانية لمن أتقنها — وتحذير المدرس: الاستراتيجيات بلا لغة عامة لا تنفع."]},
+{n:5,t:"استراتيجية القسم 1 من الاستماع",en:"Listening S1 Strategy",d:"19 محاضرة • 3 س 42 د",L:["تشخيص قبلي عبر الروابط البريطانية المجانية (أنهِ اختبار 1 فقط، واختبار 2 مؤجل للقياس البعدي) مع حاسبة حساب النطاقات.","مهارات دقيقة للتهجئة والأسماء والتواريخ والأرقام والأسعار، ثم استراتيجية بثلاث محاضرات: الكلمات المفتاحية، كلمات الربط والتثبيت، توقّع شكل الإجابة، وأفخاخ المرادفات والتصحيح الذاتي.","7 تمارين إرشادية من كامبريدج ‏(13T1، 9T4، 14T4، 11T3، 16T2، 6T2، 17T1) مع كشف خدع صانعي الأسئلة — وست محاضرات مباشرة اختيارية."]},
+{n:6,t:"استراتيجية القسم 2 من الاستماع (الخرائط)",en:"Listening S2 Strategy",d:"16 محاضرة • 4 س 1 د",L:["تدريب تعرّف لغة السؤال والإجابة عبر البارافيت والمرادف، ثم أربع محاضرات تدريس: اختيار اثنين من خمسة، والتعدد بخيارات A–H، والاتجاهات داخل الخريطة.","خمسة تمارين إرشادية: كامبريدج 9T3 (خريطة)، 12T5 (مطعم)، 10T4 (ميناء)، الدليل الرسمي T2، ‏Trainer 2 ‏T4 (خريطة).","ملف الخرائط كامل: استراتيجية الخريطة، ومحاضرتا مصطلحات الاتجاهات والمواقع، وجلسات تمارين ثلاث (9 تدريبات) — ومهارة الأساس: أن تبقى متمركزًا على الخريطة دون ضياع."]},
+{n:7,t:"استراتيجية القسم 3 من الاستماع",en:"Listening S3 Strategy",d:"11 محاضرة • 2 س 39 د",L:["تدريب على لغة الأسئلة والإجابات بالاعتراف بالبارافيت، وتعليم اختيار رأيين من ستة بخيارات A–F بأمثلة (حالة إعادة تدوير الأحذية).","سبعة تمارين من كامبريدج: 14T4 (بارافيت مزدوج)، 18T3 (رأي متردد عن الأتمتة)، الدليل T3 (مخطط تدفق)، 13T1، الدليل T2، 15T3 (الصحف)، 8T1 (اقتراح رحلة ميدانية).","خطر هذا القسم: أن الأسئلة لا تُسمع بألفاظ السؤال بل مصاغة بالكامل — دفتر تسجيل المرادفات هو أداتك الأولى."]},
+{n:8,t:"استراتيجية القسم 4 من الاستماع (محاضرة)",en:"Listening S4 Strategy",d:"11 محاضرة • 2 س 42 د",L:["محاضرة أكاديمية متصلة بلا حوار: تعرف على لغة الإجابات والمرادف وأهم مصائد التتبع في النص.","سبعة تمارين بمواضيع كثيفة المفردات: الشبكات الاجتماعية وغرانوفيت، فيكتور هيغو، إنتاج شراب القيقب، MSG، تاريخ شرق لندن — من كامبريدج 13 و8 و18 و17 و7 و6 والدليل الرسمي.","الأسئلة 31–40 (فراغ) تحتاج تهجئة وسرعة ترميز — ثم ثلاث محاضرات مباشرة اختيارية تُنهي ملف السمع."]},
+]},
+{t:"الجزء 3 — الاستماع: تركيز الأنواع واختبارات الخروج",s:[
+{n:9,t:"تركيز أسئلة الاختيار المتعدد",en:"MCQ Strategy Focus",d:"7 محاضرات • 1 س 49 د",L:["أخطر أنواع الاستماع: ثلاث محاضرات (A) بمتابعة النص المسموع وتحليله بعد الحل لالتقاط بارافيت الاختيارات والوصول إلى 8 من 10 على الأقل.","محاضرات (B) ‏الأربع: تاريخ الأفلام المتحركة من أديسون، أسئلة 11–16، تعلم الأطفال والبرنامج الثنائي اللغة، وترميم اللوحات وإعادة إنتاجها رقميًا.","التدرب على ظل الكلمات المفتاحية تحت السؤال ومطابقة الإجابة بالمرادف — ومصيدة الكلمات المشابهة لسؤالك هي الأشهر عند صانعي الاختبار."]},
+{n:10,t:"تركيز أسئلة الفراغ",en:"Fill the Blank Focus",d:"4 محاضرات • 58 د",L:["تمارين 31–40 بتوجيه مباشر: قواعد حتى ثلاث كلمات أو رقم، والتكملة النحوية الصحيحة للكلمة قبل سماعها.","نموذجان: العيش في الفضاء والمباني القمرية والمستقبلية، وأسئلة مخططات التدفق بخيارات الإجابة.","مثال إنتاج الورق وإعادة التدوير (من المادة الخام حتى إزالة الحبر) تدريبًا على التخطيط وجمع البيانات واكتشاف القرائن بين الأسئلة."]},
+{n:11,t:"اختبارات الأقسام الأربعة والخروج",en:"4 Section Practice & Exit Tests",d:"⏱ 2 س 38 د",L:["امتحان الخروج للاستماع: أقسام أربعة كاملة بتوقيت حقيقي — لحظة قياس النطاق الكلي والانتقال للقراءة.","اختبارات دخول وخروج تقيس مدى جهوزيتك قبل التفرع لبقية المهارات.","استخدم حاسبة النطاقات (‏ielts.calculator.free.fr‏) التي درّبتك عليها محاضرة التشخيص الأولى."]},
+{n:12,t:"تمارين خروج إضافية للاستماع",en:"Additional Exit Practices",d:"⏱ 56 د",L:["تمارين إضافية قبل القياس النهائي لضبط إيقاع 40 دقيقة.","معالجة الأخطاء المتكررة في التهجئة ونوع الكلمة.","إعادة استماع أخيرة للقطات أخطأتَ فيها حتى لا تسقط نفسها في الاختبار الحقيقي."]},
+]},
+{t:"الجزء 4 — القراءة الأكاديمية (مسارك الأساسي)",s:[
+{n:13,t:"أساسيات القراءة الأكاديمية",en:"Reading Basics",d:"⏱ 16 د",L:["ثلاثة نصوص و40 سؤالًا في 60 دقيقة — وقواعد إدارة الوقت: دقيقة للسؤال ولا تترك فراغًا.","قاعدة الاختيار والترتيب: ابدأ بالسهل واكسب الوقت للأنواع الصعبة.","لا تقرأ النص كله قبل الأسئلة — اقرأ بعيون السؤال أولًا."]},
+{n:14,t:"مسح مفردات المطابقة",en:"Scanning for Matching Vocab",d:"⏱ 28 د",L:["المهارة الأم للقراءة: كلمة السؤال لا تُطابق نفس اللفظ في النص — بل مرادفها.","تدريب مكثف على رصد البدائل اللفظية داخل النصوص.","هي العمود الفقري لأسئلة ‏True/False/Not Given ‏ولكل الأنواع لاحقًا."]},
+{n:15,t:"استراتيجيات وتكتيكات أنواع الأسئلة (أكبر قسم)",en:"Specific Question Strategy",d:"⏱ 16 س 10 د",L:["موسوعة استراتيجيات كل نوع: ‏TFNG ثم ‏YNNG (الفرق: مع رأي الكاتب يكون NG هي المعلومة غير المذكورة)، ثم الإكمال جمل وجداول وملاحظات ومخططات وقواعد عدد الكلمات.","الاختيار المتعدد وMatching Headings (اقرأ أول وآخر جملة؛ والخاطئ غالبًا من فقرة أخرى) وFeatures by Names (أسماء وتواريخ ثابتة) وWhich Paragraph (اتركها أخيرًا).","Summary ‏من قائمة كلمات، وMatching Sentence Endings، وتسمية خرائط ومخططات القراءة — مع حل فوري من كامبريدج بعد كل محاضرة؛ يقسم نصفان بين أسبوعين."]},
+{n:16,t:"محاضرات مباشرة للقراءة (أكاديمي) اختياري",en:"Reading Live Recordings",d:"⏱ 5 س 3 د",L:["تسجيلات فصول مباشرة لحل نصوص كاملة بأسئلة حقيقية.","تحليل أخطاء طلاب حقيقيين أثناء الحل وكشف طرق تفكيرهم.","تُشاهد للتثبيت عند الحاجة فقط، وهي خارج الخطة الأساسية."]},
+{n:17,t:"اختبارات قراءة رسمية كاملة",en:"Official Mock Reading Tests",d:"⏱ اختباران 60 د",L:["اختبارا قراءة كاملان بتوقيت الساعة الحقيقية (‏60 دقيقة × 2) لاكتساب إيقاع الامتحان.","أحدهما يُحل أسبوع 7 ويرسل للمدرّب لحساب النطاق.","معيار النجاح في هذه المرحلة: 25/40 فأعلى."]},
+]},
+{t:"الجزء 5 — القراءة العامة (مسار امتحان General فقط)",s:[
+{n:18,t:"استراتيجيات القراءة العامة لكل نوع",en:"General Reading Strategy Lectures",d:"⏱ 10 د",L:["نسخة مكثفة من استراتيجيات الأنواع لنصوص الامتحان العام.","مقاطع وظيفية قصيرة: إعلانات، بريد، لوائح، وجداول زمنية.","نظرة تمهيدية قبل الدخول في تمارين المسار العام."]},
+{n:19,t:"مسح المفردات المطابقة (عام)",en:"General Scanning Vocabulary",d:"⏱ 18 د",L:["تدريب المسح والمرادفات على نصوص وظيفية واقعية.","أسرع وأبسط من نسخة أكاديمي — نفس المهارة بمحتوى أقل تجريدًا.","أساس أسئلة المطابقة في الامتحان العام."]},
+{n:20,t:"أنواع أسئلة القراءة العامة (كبير)",en:"General Question Types",d:"⏱ 10 س 46 د",L:["تطبيق الأنواع كاملة على نصوص الامتحان العام الثلاث (مقاطع قصيرة ثم نصّان أطول).","أغلبيتها إكمال ومطابقة — وأسرع في الدرجة من أكاديمي.","لمن هدفه العام فقط، ويحل محل القسم 15 في خطتنا للأسبوعين 6 و7."]},
+{n:21,t:"جلسة مباشرة للقراءة العامة",en:"General Reading Live Session",d:"⏱ 2 س 38 د",L:["جلسة حل أسئلة حقيقية وتحليل منهجي مع طلاب.","كشف أخطاء شائعة في المسح تحت الضغط.","للتثبيت بعد إنهاء القسم 20."]},
+{n:22,t:"اختبارات قراءة عامة كاملة (ستة)",en:"General Mock Tests (6 Total)",d:"⏱ 6 اختبار × 60 د",L:["ستة امتحانات كاملة بتوقيت 60 دقيقة للمسار العام.","مقياس النطاق بعد كل اختبار عبر الحاسبة ذاتها.","اختر اختبارين منها للقياس الأسبوعي إن كنت على المسار العام."]},
+]},
+{t:"الجزء 6 — الكتابة Task 1 والاختبار الرقمي",s:[
+{n:23,t:"نظرة تشغيلية على الاختبار الرقمي اختياري",en:"Computer Based Overview",d:"⏱ 3 س 26 د",L:["كيف تدير شاشة الامتحان الرقمي: العدّاد والنوافذ ونقل الإجابات.","أدوات Highlight والترقيم وتدوين الملاحظات داخل الاختبار.","تدريب واجهات محاكية بنفس شكل الاختبار الحقيقي — من امتحانه ورقي يغنيه."]},
+{n:24,t:"استراتيجية الكتابة الأكاديمية Task 1",en:"Academic Task 1",d:"⏱ 5 س 50 د",L:["وصف البيانات: رسوم خطية وأعمدة ودوائير، وخرائط (قبل/بعد، ومراحل تطور)، ومخططات خطوات العمليات.",'البنية المطلوبة: مقدمة مُعاد صياغتها + "نظرة عامة" بلا أرقام + تفاصيل مقارنة — هذا هو جوهر الدرجة.',"لغة الأرقام والاتجاهات (‏rose / fell / a twofold increase‏) مع مهام مكتوبة بتغذية راجعة — وأول مقال يُرسل للمدرّب."]},
+{n:25,t:"فصل مباشر لحل Task 1 ‏(2018) اختياري",en:"Live Task 1 Class",d:"⏱ 1 س 18 د",L:["فصل مباشر لعام 2018 لحل مهمة Task 1 أكاديمية.","تصحيح حي لأخطاء الطلاب أثناء الكتابة.","مفيد لمشاهدة نموذج الحل الكامل مرة واحدة فقط."]},
+{n:26,t:"رسائل Task 1 للامتحان العام",en:"General Letters",d:"⏱ 4 س 45 د",L:["الرسائل الرسمية وشبه الرسمية وغير الرسمية: افتتاحيات وخواتيم ومزاج ونبرة مطلوبة لكل نوع.","تغطية كل بنود المهمة (نقاط Task البندية) هي أولوية الدرجة هنا.","أنواع متكررة: اقتراح، شكوى، دعوة، طلب معلومات — ولمن امتحانه عام يحل محل القسم 24."]},
+{n:27,t:"محاضرات مباشرة للرسائل اختياري",en:"Letter Live Recordings",d:"⏱ 1 س 16 د",L:["حل رسائل نموذجية مباشرة وتحليلها.","تصحيح أخطاء طلاب حقيقية في النبرة والتغطية.","للمسار العام فقط — اختياري للتثبيت."]},
+]},
+{t:"الجزء 7 — الكتابة Task 2 (للمسارين)",s:[
+{n:28,t:"نظرة عامة على Task 2",en:"Task 2 Overview",d:"⏱ 1 س 24 د",L:["خريطة المقال الكاملة والمعايير الأربعة: إجابة السؤال، التنظيم والتماسك، المفردات، القواعد.","أنواع المقالات الخمسة: رأي (Agree/Disagree)، نقاش (Discussion)، مشكلة-حل، إيجابيات وسلبيات، سؤالان مزدوجان.","كيف يقرأ الممتحن مقالك في دقيقتين — ولماذا تُفقد الدرجات لأنك لم تجب عن السؤال المطروح كله."]},
+{n:29,t:"عملية كتابة Task 2 وتكتيكاتها",en:"Task 2 Process & Tactics",d:"⏱ 4 س 17 د",L:["الآلية الزمنية: حلل السؤال 5د → خطط → اكتب الفقرات الأساسية أولًا ثم المقدمة والخاتمة → راجع 4د داخل الـ40 دقيقة.","جمل ربط وادعاءات وأمثلة: كل فقرة = جملة رئيسية + توسيع + مثال/نتيجة.","40+ واجبًا مدمجًا بالاختبار — منها ثلاث مهام كاملة 40د لكل واحدة تُرسل للتصحيح بالمعايير الأربعة."]},
+]},
+{t:"الجزء 8 — التحدث من الأجزاء الثلاثة حتى المحاكاة",s:[
+{n:30,t:"استراتيجية قسم التحدث",en:"Speaking Strategy",d:"⏱ 1 س 28 د",L:["كيف يقيّمك الممتحون في المعايير الأربعة: الطلاقة والتماسك، المفردات، النطق، التنوع النحوي.","قاعدة لا تجب بنعم/لا أبدًا — وسّع كل إجابة بمثال أو سبب.","تحمّل أسئلة «لماذا» وكسر الإجابة القصيرة — واستراتيجية الوقت 4–5 جمل لكل إجابة Part 1."]},
+{n:31,t:"التحدث Part 1 — المقابلة",en:"Speaking Part 1: Interview",d:"⏱ 4 س 35 د",L:["الأسئلة الشخصية المتوقعة: عملك ودراستك ومدينتك وسكنك وهواياتك وطعامك ومواصلاتك.","إجابة نموذجية 30–40 ثانية: جواب مباشر + سبب + مثال صغير.","ماذا تفعل عند سؤال لا تعرفه؟ تسجيلات نموذجية مع المدرّب وتمارين تفاعلية."]},
+{n:32,t:"التحدث Part 2 — العرض القصير",en:"Speaking Part 2",d:"⏱ 1 س 20 د",L:["بطاقة Cue Card: دقيقة تحضير ذكية برؤوس أقلام لا جمل كاملة، ثم دقيقتا حديث متواصل.","استراتيجية القصص الأربع الجاهزة (شخص/مكان/حدث/شيء) التي تغطي كل بطاقات Part 2 مهما تنوعت.","أخطاء شائعة: الوقوع قبل النهاية، والحفظ حرفيًا (يُفضح أمام الممتحن) — وكسر زمن الحكي بالتقديم الشخصي."]},
+{n:33,t:"التحدث Part 3 — الأسئلة المتابعة",en:"Speaking Part 3",d:"⏱ 3 س 25 د",L:["أسئلة مجردة ونقاشية: رأي + سبب + مثال + مقارنة (الماضي باليوم، الفرد بالمجتمع).","بناء إجابة نصف دقيقة بهيكل: أعلن رأيك، وسّع، أمثلة، استدراك.","الإجابة المتوازنة: أعطِ وجهة نظر أخرى ثم ارجع لرأيك — وهي أسرع طريق لنطاق أعلى."]},
+{n:34,t:"محاكاة اختبار كامل بالذكاء الاصطناعي",en:"AI Role Play — All 3 Parts",d:"⏱ 2 س 35 د",L:["ميزة جديدة: فاحص ذكي يدير لك اختبار T كاملًا بالأجزاء الثلاثة ويرشدك للتحسين.","سجّل نفسك صوتيًا مرتين على الأقل وقارن الإجابات النموذجية.","قبل المحاكاة النهائية بشهر ونصف لا تُجرّب التحدث إلا عبر هذا القسم وكل تسجيلاتك."]},
+{n:35,t:"اختبارات طلاب حية (تحليل واقتراحات) اختياري",en:"Live Student Speaking Tests",d:"⏱ 5 س 22 د",L:["اختبارات T حقيقية لطلاب الدورة مع تحليل المدرس لكل حالة.","ترى نماذج الأخطاء الشائعة ودرجاتها الحقيقية وكيفية إصلاحها.","(مختبر أخطاء حي) — مفيد جدًا قبل جلسة اختبارك الشخصية."]},
+]}];
+const WEEKS=[
+{w:1,r:"11 – 17 ديسمبر 2026",h:"~5 س + تشخيص",start:"2026-12-11",end:"2026-12-17",items:["§1 نظرة عامة + خريطة المنهج (15 د) — حمّل المرفقين","§2 معلومات الاختبار وتحديث 2026 (14 د)","§3 تشخيصات: قواعد + AWL + اختبار CEFR ← أرسل نتيجتك","§4 أساسيات الاستماع + قائمة التهجئة (28 د)","يوميًا: 30د استماع عام + 15 كلمة مفردات (AWL)"]},
+{w:2,r:"18 – 24 ديسمبر 2026",h:"~7 س",start:"2026-12-18",end:"2026-12-24",items:["§5 استراتيجية S1 كامل — 3 س 42 د","تشخيص British Council (اختبار 1 فقط) + المهارات الدقيقة","7 تمارين إرشادية: كامبريدج 13، 9، 14، 11، 16، 6، 17","الخميس: اختبار S1 من كامبريدج 18 بتوقيت — هدف 7.5+"]},
+{w:3,r:"25 – 31 ديسمبر 2026",h:"~7 س",start:"2026-12-25",end:"2026-12-31",items:["§6 استراتيجية S2 كامل — 4 س 1 د (أسبوع الأعياد خفيف)","5 تمارين إرشادية + ملف الخرائط ومصطلحاتها","9 تمارين خرائط مخصصة (جلسات 1–3 ثم 4–9)","الخميس: اختبار S2 كامل — هدف 6.5+"]},
+{w:4,r:"1 – 7 يناير 2027",h:"~9 س",start:"2027-01-01",end:"2027-01-07",items:["§7 استراتيجية S3 — 2 س 39 د + 7 تمارين","§8 استراتيجية S4 — 2 س 42 د + 7 تمارين","دفتر Paraphrase: 30 سطرًا على الأقل (سؤال ↔ عبارة النص)","الخميس: S3+S4 بتوقيت كامل — هدف 6 لكل منهما"]},
+{w:5,r:"8 – 14 يناير 2027",h:"~9 س",start:"2027-01-08",end:"2027-01-14",items:["§9 تركيز MCQ ‏(1 س 49 د) — يومان","§10 تركيز الفراغ (58 د)","§11 اختبارا الخروج الكاملان + §12 التمارين الإضافية","الخميس: استماع كامل كامبريدج 18 — النطاق الكلي ← تقرير مصيري"]},
+{w:6,r:"15 – 21 يناير 2027",h:"~10 س",start:"2027-01-15",end:"2027-01-21",items:["§13 أساسيات القراءة + §14 مسح المفردات (44 د)","§15 القراءة — النصف الأول: ‏TFNG، ‏YNNG، الإكمالات","بعد كل نوع: حل فوري من كامبريدج 12","الخميس: نصّا قراءة × 40د — هدف 25/40"]},
+{w:7,r:"22 – 28 يناير 2027",h:"~10 س",start:"2027-01-22",end:"2027-01-28",items:["§15 القراءة — النصف الثاني: العناوين، الأسماء، ‏Which Paragraph، ‏Summary، خريطة القراءة","§17 اختبارا Mock كاملان (60د + 60د)","أول مقال Task 1 من §24 (أول 4 محاضرات) — بنية Overview","الخميس: Reading كامل + إرسال أول Task 1 للتصحيح"]},
+{w:8,r:"29 يناير – 4 فبراير 2027",h:"~11.5 س",start:"2027-01-29",end:"2027-02-04",items:["§24 Writing Task 1 كامل — 5 س 50 د (رسوم/خرائط/عمليات)","§28 نظرة Task 2 (1 س 24 د) + §29 العملية والتكتيكات — 4 س 17 د","ثلاث مهام Task 2 كاملة × 40د تُرسل للمدرّب","تدريب §23 أدوات الاختبار الرقمي إن كان اختبارك رقميًا"]},
+{w:9,r:"5 – 11 فبراير 2027",h:"~11 س + محاكاة",start:"2027-02-05",end:"2027-02-11",items:["§30 استراتيجية التحدث + §31 ‏Part 1 بإجابات مسجلة","§32 ‏Part 2 بقصصك الأربع + §33 ‏Part 3 (هيكل رأي+سبب+مثال)","§34 محاكاة AI كاملة ×2 (اختياري: §35 تسجيلات الطلاب)","🏆 المحاكاة النهائية 3 ساعات: استماع + قراءة + Task1+2 + T مسجل → تقدير Band وقرار الحجز"]},
+];
+
+const KEY="ieltsband7plan2026";
+let state={};
+try{state=JSON.parse(localStorage.getItem(KEY)||"{}")}catch(e){state={}}
+
+function render(){
+const partsEl=document.getElementById("parts");
+PARTS.forEach(p=>{
+let h="<h3 style='margin:18px 0 4px;color:#5b21b6;font-size:1.05rem'>"+p.t+"</h3>";
+p.s.forEach(sec=>{
+const done=state[sec.n]?"done":"";
+h+='<div class="card '+done+'" id="sec'+sec.n+'"><h3><span class="num">'+sec.n+'</span> '+sec.t+' <span class="en">'+sec.en+'</span> <span class="dur">'+sec.d+'</span></h3><ul class="lines">';
+sec.L.forEach(l=>h+="<li>"+l+"</li>");
+h+='</ul><label class="done-lbl"><input type="checkbox" data-n="'+sec.n+'" '+(state[sec.n]?"checked":"")+'> تمّت مشاهدة هذا القسم</label></div>';
+});
+partsEl.insertAdjacentHTML("beforeend",h);
+});
+const today=new Date();
+const weeksEl=document.getElementById("weeks");
+WEEKS.forEach(w=>{
+let badge="";
+const st=new Date(w.start),en=new Date(w.end+"T23:59:59");
+if(today>=st&&today<=en)badge='<span class="badge now">أنت هنا الآن ←</span>';
+else if(today>en)badge='<span class="badge past">انقضى</span>';
+else badge='<span class="badge future">قادم</span>';
+let h='<div class="week"><span class="hrs">'+w.h+'</span><h3>الأسبوع '+w.w+badge+'</h3><div class="rng">'+w.r+'</div><ul>';
+w.items.forEach(it=>h+="<li>"+it+"</li>");
+weeksEl.insertAdjacentHTML("beforeend",h+"</ul></div>");
+});
+document.querySelectorAll('input[data-n]').forEach(cb=>cb.addEventListener("change",e=>{
+const n=e.target.dataset.n;
+if(e.target.checked)state[n]=1;else delete state[n];
+localStorage.setItem(KEY,JSON.stringify(state));
+e.target.closest(".card").classList.toggle("done",!!state[n]);
+updateProgress();
+}));
+updateProgress();
+}
+function updateProgress(){
+const total=PARTS.reduce((a,p)=>a+p.s.length,0);
+const done=Object.keys(state).length;
+const pct=total?Math.round(done/total*100):0;
+document.getElementById("pct").textContent=pct+"%";
+document.getElementById("cnt").textContent="("+done+" من "+total+" قسمًا)";
+document.getElementById("barFill").style.width=pct+"%";
+}
+function resetAll(){if(confirm("إعادة تعيين كل التقدم؟")){state={};localStorage.setItem(KEY,"{}");render();location.hash="";}}
+render();
+</script>
+<button id="toTop" title="الصعود لأعلى الصفحة" aria-label="للأعلى">↑</button>
+<script>
+const toTop=document.getElementById("toTop");
+window.addEventListener("scroll",()=>{toTop.classList.toggle("show",window.scrollY>400)},{passive:true});
+toTop.addEventListener("click",()=>{window.scrollTo({top:0,behavior:"smooth"})});
+</script>
+</body>
+</html>
