@@ -20,7 +20,11 @@ course is scheduled in exactly one day.
 | `_en_check2.js` | machine checks: no Arabic, JS syntax, counts, 63 day cards, every item scheduled once |
 | `_en_pdf2.js` | generates `IELTS_Band7_Tracker_EN.md` / `.html` (printable checklist) |
 | `_live_en2.js` | verifies the deployed page (hash match + rendered counts) |
-| `_autodeploy.js` | waits for the internet, then pushes and verifies the live page |
+
+Only these files are needed to regenerate everything: `syllabus_raw.txt`, `_en_data.js`, `_dayplan.js`,
+`dayplan.json`, `_en_build2.js`, `_en_check2.js`, `_en_pdf2.js`, `_live_en2.js`, `README.md`.
+`index_en2_new.html` is the generated build output — compare it with `index.html`, then
+`Copy-Item index_en2_new.html index.html -Force` and push.
 
 ## Commands
 
