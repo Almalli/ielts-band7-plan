@@ -146,7 +146,7 @@ sec.items.forEach(it=>{
 h+='<li'+(state[it[0]]?' class="fin"':'')+'><input type="checkbox" data-k="'+it[0]+'" '+(state[it[0]]?"checked":"")+'><span class="lic"><span class="lid">'+it[0]+'</span><span class="lt">'+it[1]+'</span><span class="tg '+it[3]+'">'+({V:"video",Q:"quiz",P:"practice",A:"note",R:"role play"}[it[3]]||it[3])+'</span></span><span class="dur2">'+(it[2]||'-')+'</span></li>';
 });
 h+='</ul></div>';
-tocEl.insertAdjacentHTML("beforeend","<a id="tn"+sec.n+"" href='#sec"+sec.n+"'>"+sec.n+" ("+doneN+"/"+ids.length+")</a>");
+tocEl.insertAdjacentHTML("beforeend","<a id='tn"+sec.n+"' href='#sec"+sec.n+"'>"+sec.n+" ("+doneN+"/"+ids.length+")</a>");
 partsEl.insertAdjacentHTML("beforeend",h);
 });
 const today=new Date();
