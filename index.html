@@ -53,6 +53,13 @@ h2.part small{color:var(--muted);font-size:.8rem;font-weight:400}
 .badge.past{background:#e5e7eb;color:#6b7280}
 .badge.future{background:#dbeafe;color:#1e40af}
 .note{background:#fff7e0;border:1px solid #e8c96a;border-radius:10px;padding:10px 14px;font-size:.9rem;margin:14px 0}
+details.endet{margin:4px 0 8px}
+details.endet summary{cursor:pointer;color:var(--primary-dark);font-size:.82rem;font-weight:700;list-style:none}
+details.endet summary::-webkit-details-marker{display:none}
+details.endet[open] summary{margin-bottom:4px;color:var(--primary)}
+.lines.en2{direction:ltr;text-align:left;color:var(--muted);font-size:.9rem}
+.lines.en2 li{margin:2px 0 2px 0;padding-right:18px}
+.btn-en{background:#ede9fe;color:var(--primary-dark);border:1px solid #ddd6fe;border-radius:8px;padding:4px 12px;font-size:.78rem;font-weight:700;cursor:pointer;font-family:inherit}
 footer{text-align:center;margin:34px 0 20px;color:var(--muted);font-size:.85rem}
 footer a{color:var(--primary-dark)}
 @media(max-width:640px){header h1{font-size:1.3rem}.progress-wrap{position:static}#toTop{left:12px;bottom:12px}}
@@ -84,6 +91,7 @@ footer a{color:var(--primary-dark)}
 </div>
 
 <h2 class="part">أولًا: أقسام الدورة — شرح كل قسم بثلاثة أسطر <small>(اضغط ✔ لتسجيل الإنجاز)</small></h2>
+<div style="margin:0 0 10px"><button class="btn-en" id="enAll" onclick="toggleAllEn()">📖 إظهار التفاصيل بالإنجليزية لكل الأقسام</button></div>
 <div id="parts"></div>
 
 <h2 class="part">ثانيًا: الجدول الأسبوعي — الأقسام على الأسابيع</h2>
@@ -162,6 +170,44 @@ const WEEKS=[
 {w:9,r:"5 – 11 فبراير 2027",h:"~11 س + محاكاة",start:"2027-02-05",end:"2027-02-11",items:["المطلوب بالرقم: 5 أقسام مشاهدة + 31 مسجّل صوتي + محاكاتان بالـAI + محاكاة نهائية","§30 (1 س 28 د): معايير التقييم + قاعدة «وسّع» ثم §31: 15 إجابة Part 1 مسجلة (30–40 ثانية لكل إجابة)","§32: 4 قصص جاهزة (شخص/مكان/حدث/شيء) + 6 بطاقات Cue Card بتوقيت 1د تحضير + 2د حديث","§33: 10 أسئلة Part 3 بهيكل: رأي + سبب + مثال + مقارنة أزمنة — مسجلة صوتيًا","§34: محاكاة AI كاملة × 2 (11–14 دقيقة لكل واحدة) — واختياريًا §35 للاطلاع على تقييمات الطلاب","🏆 الخميس: محاكاة 3 ساعات متواصلة — استماع 40د + قراءة 60د + Task1+2 60د + مقابلة مسجلة = تقدير Band وقرار الحجز"]},
 ];
 
+const EN={
+1:["Why this course has been a best seller for eight years: instructor-level guidance, built-in tests, and monthly live group classes.","Two downloadable attachments — the syllabus map plus two ready-made study plans. Download them first and choose your track.","Required books: Cambridge IELTS 7–19. New feature: an AI-powered Speaking test role play."],
+2:["The test structure and its four modules: what is actually asked in Listening, Reading, Writing and Speaking.","An official alert and clarification about the so-called 2026 format update.","Academic vs General, computer-delivered vs paper: same content, different tools — plus posts on exam anxiety and best study skills."],
+3:["A grammar diagnostic that pinpoints your grammar gaps, and an Academic Word List (AWL) test that measures your vocabulary size.","Trusted grammar and vocabulary resources, with four links to the academic word list and its practice sets.","The CEFR level test (A1–C2) is the real judge: strategies only work when your real level is high — this is the basis of the plan decision."],
+4:["Listening structure: four sections, 40 questions, 40 minutes, and the answer-transfer time difference between paper and computer.","The question types (multiple choice and fill-in), their strategies, band-raising tips, and an article on strengthening general listening.","The IELTS spelling list (names, dates, postal codes) brings free marks to those who master it. Instructor warning: strategies without general language do not work."],
+5:["Pre-test through free British Council links (finish test 1 only, keep test 2 for the delayed post-test) plus the band score calculator.","Micro-skills for spelling, names, dates, numbers and prices, then three strategy lectures: keywords, signpost and anchor words, predicting the answer form, and synonym or self-correction traps.","Seven guided exercises from Cambridge (13T1, 9T4, 14T4, 11T3, 16T2, 6T2, 17T1) with the question writers' tricks revealed — plus six optional live lectures."],
+6:["Question and answer language training through paraphrase and synonym work, then four teaching lectures: choose two of five, multiple options A–H, and directions inside the map.","Five guided exercises: Cambridge 9T3 (map), 12T5 (restaurant), 10T4 (harbour), Official Guide T2, Cambridge Trainer 2 T4 (map).","The complete map pack: map strategy, two direction and location terminology lectures, and three practice sessions (nine drills). Core skill: staying centred on the map without losing your place."],
+7:["Training on question and answer language by recognising paraphrase, then teaching how to choose two opinions of six with options A–F and worked examples (the shoe recycling case).","Seven Cambridge exercises: 14T4 (double paraphrase), 18T3 (a hesitant opinion on automation), Guide T3 (flow chart), 13T1, Guide T2, 15T3 (newspapers), 8T1 (a field trip suggestion).","The risk in this section: questions are never heard in the question's own wording, they are fully paraphrased. Your synonym log is the first tool."],
+8:["One connected academic lecture with no dialogue: learn the answer language, the synonyms, and the most important tracking traps in the text.","Seven exercises with dense-vocabulary topics: social networks and Granovetter, Victor Hugo, maple syrup production, MSG, and the history of East London — from Cambridge 13, 8, 18, 17, 7, 6 and the Official Guide.","Questions 31–40 (fill-in blanks) need spelling and fast encoding — then three optional live lectures close the listening file."],
+9:["The most dangerous listening question type: three part-A lectures following the audio text and analysing it after solving, to catch the options' paraphrase and reach at least 8 of 10.","The four part-B lectures: the history of film from Edison, questions 11–16, children's learning and the dual-language programme, and painting restoration and digital reproduction.","Practise shadowing the keyword under the question and matching the answer by synonym — the words similar to your question are the test writers' famous trap."],
+10:["Practice on questions 31–40 with direct coaching: the rule of up to three words or one number, and the grammatically correct completion of the word before you hear it.","Two models: living in space and lunar and future buildings, and flow-chart questions with answer options.","The paper production and recycling example (from raw material to removing ink) trains planning, data gathering and spotting clues between questions."],
+11:["The listening exit test: four complete sections under real timing — the moment you measure your overall band and move on to Reading.","Entry and exit tests measure how ready you are before you branch out into the rest of the skills.","Use the band calculator (ielts.calculator.free.fr) that the first diagnostic lecture introduced."],
+12:["Extra practice before the final measurement, to lock in the rhythm of 40 minutes.","Handling repeated mistakes in spelling and in word type.","One last re-listening to the clips you missed, so they do not catch you in the real exam."],
+13:["Three texts and 40 questions in 60 minutes — and the time management rules: one minute per question and never leave a blank.","The choice and order rule: start with the easy ones and bank time for the difficult types.","Do not read the whole text before the questions — read first with the questions in front of you."],
+14:["The master skill of Reading: the question word is never matched by the same word in the text, but by its synonym.","Intensive practice on spotting lexical alternatives inside the texts.","It is the backbone of True/False/Not Given and of every later question type."],
+15:["The strategy encyclopedia for every type: True/False/Not Given, then Yes/No/Not Given (with the writer's opinion, Not Given is the unmentioned information), then completion of sentences, tables, notes and flow charts with the word-count rules.","Multiple choice and Matching Headings (read the first and last sentence; the wrong heading is usually from another paragraph), Features by Names (names and dates stay fixed), and Which Paragraph (leave it to last).","Summary from a word list, Matching Sentence Endings, and labelling maps and diagrams in Reading — with immediate Cambridge practice after every lecture; split into two halves across two weeks."],
+16:["Live class recordings solving full texts with real questions.","Analysis of real students' mistakes while solving, revealing how they think.","Watch only when needed for consolidation — it sits outside the core plan."],
+17:["Two complete Reading tests under real 60-minute timing, to build the exam rhythm.","One of them is solved in week 7 and sent to the tutor for band calculation.","The success standard at this stage: 25/40 or higher."],
+18:["A condensed version of the question-type strategies for General Training texts.","Short functional texts: advertisements, emails, rules, and timetables.","A preliminary look before entering the General track practice."],
+19:["Scanning and synonym practice on real functional texts.","Faster and simpler than the Academic version — the same skill with less abstract content.","The foundation of matching questions in the General test."],
+20:["All question types applied to the three General Training texts (short extracts, then two longer texts).","Most of it is completion and matching — and it scores faster than Academic.","For a General-only target; it replaces section 15 in weeks 6 and 7 of our plan."],
+21:["A live session solving real questions with systematic analysis together with students.","Exposing common scanning mistakes under pressure.","For consolidation after completing section 20."],
+22:["Six complete General tests under 60-minute timing for the General track.","Band measurement after each test using the same calculator.","Choose two of them for the weekly measurement if you are on the General track."],
+23:["How to manage the computer-based exam screen: the counter, the windows, and transferring answers.","Highlighting, numbering and note-taking tools inside the exam.","Practice with mock interfaces shaped exactly like the real exam — enough for someone who previously took it on paper."],
+24:["Describing data: line graphs, bar charts and pie charts, maps (before and after, stages of development), and process diagrams.","The required structure: a paraphrased introduction + an Overview without numbers + comparison details — this is the heart of the score.","Language of numbers and trends (rose / fell / a twofold increase) with written tasks and feedback — the first essay is sent to the tutor."],
+25:["A live class from 2018 solving an Academic Task 1.","Live correction of students' mistakes as they write.","Useful for watching one full model solution, once."],
+26:["Formal, semi-formal and informal letters: openings, closings, mood and the tone each type requires.","Covering every bullet point of the task is the first scoring priority here.","Recurring types: suggestion, complaint, invitation, request for information — and for a General exam it replaces section 24."],
+27:["Solving and analysing model letters live.","Correcting real student errors in tone and coverage.","General track only — optional consolidation."],
+28:["The full essay map and the four criteria: answering the task, organisation and cohesion, vocabulary, and grammar.","The five essay types: opinion (Agree/Disagree), Discussion, Problem-Solution, Advantages and Disadvantages, and double-question essays.","How the examiner reads your essay in two minutes — and why marks are lost when you do not answer the whole question."],
+29:["The timing mechanism: analyse the question for 5 minutes → plan → write the body paragraphs first, then introduction and conclusion → review for 4 minutes, all inside the 40 minutes.","Linking sentences, claims and examples: each paragraph = topic sentence + extension + example or result.","Over 40 built-in assignments — including three complete 40-minute tasks that are sent for correction against the four criteria."],
+30:["How examiners score you on the four criteria: fluency and coherence, vocabulary, pronunciation, and grammatical range.","Never answer with yes or no — extend every answer with an example or a reason.","Tolerate why questions, break the short-answer habit, and use the 4–5 sentence strategy for every Part 1 answer."],
+31:["The expected personal questions: your work, studies, city, home, hobbies, food and transport.","A model 30–40 second answer: direct answer + reason + a small example.","What to do with a question you do not know? Model recordings with the tutor and interactive practice."],
+32:["The cue card: one minute of smart preparation with heading notes, not full sentences, then two minutes of continuous speech.","The four ready-made stories strategy (a person, a place, an event, a thing) that covers every Part 2 card, whatever it varies.","Common mistakes: stopping before the end, memorising word for word (exposed to the examiner), and breaking the storytelling tense by moving to the present."],
+33:["Abstract and discussion questions: opinion + reason + example + comparison (past with today, individual with society).","Building a half-minute answer with a structure: state your opinion, extend it, give examples, then add a counter-point.","A balanced answer: give another point of view, then return to your opinion — the fastest road to a higher band."],
+34:["A new feature: a smart examiner runs a complete Speaking test in its three parts and guides you towards improvement.","Record yourself at least twice and compare with the model answers.","For a month and a half before the final mock, do not practise Speaking except through this section and your own recordings."],
+35:["Real Speaking tests from course students, with the tutor's analysis of each case.","You see the common mistakes, their real bands, and how they were fixed.","A live mistake laboratory — very useful before your own test session."]
+};
+
 const KEY="ieltsband7plan2026";
 let state={};
 try{state=JSON.parse(localStorage.getItem(KEY)||"{}")}catch(e){state={}}
@@ -174,7 +220,9 @@ p.s.forEach(sec=>{
 const done=state[sec.n]?"done":"";
 h+='<div class="card '+done+'" id="sec'+sec.n+'"><h3><span class="num">'+sec.n+'</span> '+sec.t+' <span class="en">'+sec.en+'</span> <span class="dur">'+sec.d+'</span></h3><ul class="lines">';
 sec.L.forEach(l=>h+="<li>"+l+"</li>");
-h+='</ul><label class="done-lbl"><input type="checkbox" data-n="'+sec.n+'" '+(state[sec.n]?"checked":"")+'> تمّت مشاهدة هذا القسم</label></div>';
+h+='</ul>';
+const e=EN[sec.n];if(e&&e.length)h+='<details class="endet"><summary>📖 التفاصيل بالإنجليزية — English detail</summary><ul class="lines en2">'+e.map(l=>'<li>'+l+'</li>').join('')+'</ul></details>';
+h+='<label class="done-lbl"><input type="checkbox" data-n="'+sec.n+'" '+(state[sec.n]?"checked":"")+'> تمّت مشاهدة هذا القسم</label></div>';
 });
 partsEl.insertAdjacentHTML("beforeend",h);
 });
@@ -208,6 +256,8 @@ document.getElementById("cnt").textContent="("+done+" من "+total+" قسمًا)
 document.getElementById("barFill").style.width=pct+"%";
 }
 function resetAll(){if(confirm("إعادة تعيين كل التقدم؟")){state={};localStorage.setItem(KEY,"{}");render();location.hash="";}}
+let enOpen=false;
+function toggleAllEn(){enOpen=!enOpen;document.querySelectorAll("details.endet").forEach(d=>d.open=enOpen);document.getElementById("enAll").textContent=enOpen?"📖 إخفاء التفاصيل الإنجليزية من كل الأقسام":"📖 إظهار التفاصيل بالإنجليزية لكل الأقسام";}
 render();
 </script>
 <button id="toTop" title="الصعود لأعلى الصفحة" aria-label="للأعلى">↑</button>
