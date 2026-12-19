@@ -1,6 +1,6 @@
 // Verifies the lecture-level tracker build (index_en2_new.html)
 const fs = require('fs'), vm = require('vm');
-const D = 'C:/Users/abade/Documents/New OpenCode Project/ielts-band7-site/';
+const D = __dirname + '/';
 const f = process.argv[2] || 'index_en2_new.html';
 const out = fs.readFileSync(D + f, 'utf8');
 
@@ -68,4 +68,17 @@ console.log('FAKE DOM: cards=' + cards + ' lectureCheckboxes=' + cbs + ' weeks='
 if (cards !== 35 || cbs !== 582 || wk !== 9 || links !== 35) throw new Error('render counts wrong');
 if (dayDivs !== 63) throw new Error('day cards=' + dayDivs);
 if (dayCbs !== 582) throw new Error('day checkboxes=' + dayCbs);
+// layout: daily tracking first, the section list last
+if (out.indexOf('id="daily"') < 0 || out.indexOf('id="sections"') < 0 || out.indexOf('id="daily"') > out.indexOf('id="sections"')) throw new Error('layout: daily tracking must come before the section list');
+if (out.indexOf('id="weeks"') > out.indexOf('id="parts"')) throw new Error('layout: weeks container must come before the sections container');
+console.log('LAYOUT OK: daily tracking first, 35 sections last');
+
+// equal effort: every normal day within +-25% of the average, test days about half
+const eff = {}; S.forEach(s => s.items.forEach(i => eff[i[0]] = i[6]));
+const mins = PLAN.flatMap(p => p.days.map((ids, k) => ({ m: ids.reduce((a, id) => a + eff[id], 0) / 60, test: (p.dayNotes[k] || []).some(n => /^Thursday|^🏆/.test(n)) })));
+const norm = mins.filter(x => !x.test).map(x => x.m), half = mins.filter(x => x.test).map(x => x.m);
+const av = a => a.reduce((x, y) => x + y, 0) / a.length;
+if (Math.min(...norm) < av(norm) * 0.75 || Math.max(...norm) > av(norm) * 1.25) throw new Error('daily load not balanced: ' + Math.min(...norm) + '..' + Math.max(...norm));
+if (Math.max(...half) > av(norm) * 0.75) throw new Error('test days too heavy');
+console.log('BALANCE OK: normal days ' + Math.round(Math.min(...norm)) + '–' + Math.round(Math.max(...norm)) + ' min (avg ' + Math.round(av(norm)) + '), test days ' + Math.round(Math.min(...half)) + '–' + Math.round(Math.max(...half)) + ' min');
 console.log('ALL CHECKS PASSED');

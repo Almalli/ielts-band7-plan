@@ -1,6 +1,6 @@
 // Builds the English printable deliverables (Markdown + HTML for PDF) from the literal syllabus
 const fs = require('fs');
-const D = 'C:/Users/abade/Documents/New OpenCode Project/ielts-band7-site/';
+const D = __dirname + '/';
 
 const lines = fs.readFileSync(D + 'syllabus_raw.txt', 'utf8').split(/\r?\n/).filter(Boolean);
 const secs = [];
@@ -11,7 +11,10 @@ for (const ln of lines) {
 }
 const { PARTS, WEEKS } = require(D + '_en_data.js');
 const DP = JSON.parse(fs.readFileSync(D + 'dayplan.json', 'utf8')).plan;
+WEEKS.forEach((w, i) => { w.h = DP[i].h; w.items = DP[i].weekItems; });
+const EST = { P: 1200, R: 600, Q: 180, A: 60 };
 const toSec = d => { const m = d.split(':').map(Number); return m.length === 2 ? m[0] * 60 + m[1] : 0; };
+const effSec = id => { const i = idMap[id]; const s = toSec(i.d); return s > 0 ? s : (EST[i.ty] || 0); };
 secs.forEach(s => {
   const t = s.items.reduce((a, i) => a + toSec(i.d), 0);
   s.dur = t >= 3600 ? Math.floor(t / 3600) + 'h ' + String(Math.round(t % 3600 / 60)).padStart(2, '0') + 'm' : Math.round(t / 60) + ' min';
@@ -40,7 +43,7 @@ DP.forEach(p => {
   const wk = WEEKS.find(x => x.w === p.w);
   md += '\n### Week ' + p.w + ' — ' + wk.r + '\n\n| Day | Time | What to study |\n|---|---|---|\n';
   p.days.forEach((ids, i) => {
-    const mins = ids.reduce((a, id) => a + toSec(idMap[id].d), 0);
+    const mins = ids.reduce((a, id) => a + effSec(id), 0);
     const notes = (p.dayNotes[i] || []).join(' — ');
     md += '| **' + DNAME[i] + '** | ' + (ids.length ? Math.round(mins / 60) + ' min' : 'test only') +
       ' | ' + (notes ? '*' + notes + '*<br>' : '') + mdItems(ids) + ' |\n';
@@ -77,7 +80,7 @@ DP.forEach(p => {
   const wk = WEEKS.find(x => x.w === p.w);
   h += '<h3>Week ' + p.w + ' — ' + wk.r + '</h3><table><tr><th>Day</th><th>Time</th><th>What to study</th></tr>';
   p.days.forEach((ids, i) => {
-    const mins = ids.reduce((a, id) => a + toSec(idMap[id].d), 0);
+    const mins = ids.reduce((a, id) => a + effSec(id), 0);
     const notes = (p.dayNotes[i] || []).join(' — ');
     h += '<tr><td><b>' + DNAME[i] + '</b></td><td>' + (ids.length ? Math.round(mins / 60) + ' min' : 'test only') +
       '</td><td>' + (notes ? '<i>' + esc(notes) + '</i><br>' : '') + cellItems(ids) + '</td></tr>';

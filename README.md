@@ -4,7 +4,7 @@ Live site: https://almalli.github.io/ielts-band7-plan/
 
 The site is a single static page (`index.html`) that lists **every section and every item of the course**
 (35 sections, 582 items, 97 h 29 min) with a checkbox progress tracker saved in `localStorage`, plus a
-9-week timetable in which **every week is split into days (Friday → Thursday)** and every item of the
+9-week timetable (shown first on the page) in which **every week is split into days (Friday → Thursday)** with an equal daily effort, and every item of the
 course is scheduled in exactly one day.
 
 ## Files
@@ -13,9 +13,9 @@ course is scheduled in exactly one day.
 |---|---|
 | `index.html` | the deployed page (generated — do not edit by hand) |
 | `syllabus_raw.txt` | literal course data: `#N|section title|description|count` then `N.K|lecture title|M:SS|type` |
-| `_en_data.js` | section titles/durations, the 8 part titles and the 9 weeks (dates, hours, weekly notes) |
-| `_dayplan.js` | assigns the items to the 9 weeks and then to the 7 days of each week, writes `dayplan.json` |
-| `dayplan.json` | generated day plan: `days[7]`, `buf` (optional items), `dayNotes` |
+| `_en_data.js` | section titles/durations, the 8 part titles and the 9 week dates |
+| `_dayplan.js` | spreads the items evenly over the 63 days, places the Thursday tests and the notes, writes `dayplan.json` (days, buffer, notes, week summaries) |
+| `dayplan.json` | generated day plan: `days[7]`, `buf` (optional items), `dayNotes`, `h` and `weekItems` per week |
 | `_en_build2.js` | generates `index_en2_new.html` from the data files |
 | `_en_check2.js` | machine checks: no Arabic, JS syntax, counts, 63 day cards, every item scheduled once |
 | `_en_pdf2.js` | generates `IELTS_Band7_Tracker_EN.md` / `.html` (printable checklist) |
@@ -34,16 +34,22 @@ node _en_pdf2.js          # printable Markdown/HTML checklist
 node _live_en2.js         # check the live page after pushing
 ```
 
-## How the day plan is built
+## How the day plan is built (equal daily effort)
 
-1. Weeks take the sections in course order; long sections are split in half
-   (section 15 is split 46 + 46, section 24 gives its first 4 items to week 7).
-2. Inside a week the items are placed in consecutive days (weights `[1,1,1,1,1,1,0.5]`,
-   Thursday is lighter because it is the timed-test day), so no day is left empty.
-3. Optional sections and General-Training sections go into a per-week buffer
-   (`<details>` block) instead of the days; their minutes are not counted in the day quota.
-4. The weekly notes from `_en_data.js` are attached to the day they belong to
-   (notes mentioning Thursday go to day 7).
+1. **Effort of an item** = its length on the course page. Items without a length are counted with a fixed estimate
+   so the writing and speaking days are not under-counted: practice task 20 min, role play 10 min, quiz 3 min, note 1 min.
+2. The core items (everything except the optional and General-Training sections) are laid over the 63 days **in course order**,
+   so that every day carries the same effort: normal days are about 67–91 min (average 78), nothing is left empty.
+3. **Thursday is a half day** (about 36–49 min) because it holds a timed test or a timed writing session. A Thursday
+   without a test would be a normal day. Each test is placed on the first Thursday after the content it needs is finished
+   (the list `TESTS` in `_dayplan.js`); the last Thursday is the final 3-hour mock.
+4. Optional sections (16, 23, 25, 27, 35) and the General-Training sections (18–22, 26) go to the weekly yellow buffer
+   (`<details>` block), spread evenly (about 5 h a week) from the first week of Academic Reading to the last week;
+   their minutes are not counted in the daily load.
+5. Every written note (exercises to solve, essays, recordings) is tied to the lecture it belongs to (`ANCH` in `_dayplan.js`)
+   and follows that lecture to whatever day it lands on. The week summaries and the weekly hours are generated too.
+6. Page layout: the **daily tracking (9-week timetable) comes first**, the list of all 35 sections comes last
+   (`#daily` / `#sections`). `_en_check2.js` fails if the order or the daily balance is broken.
 
 Progress state is keyed by the item id (`12.4`), so the checkbox in a day and the checkbox in the
 section list are the same item — `refresh()` keeps both in sync.

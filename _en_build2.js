@@ -1,6 +1,6 @@
 // Builds the English progress-tracking site from the literal course syllabus (syllabus_raw.txt)
 const fs = require('fs');
-const D = 'C:/Users/abade/Documents/New OpenCode Project/ielts-band7-site/';
+const D = __dirname + '/';
 
 // ---------- parse the literal syllabus ----------
 const lines = fs.readFileSync(D + 'syllabus_raw.txt', 'utf8').split(/\r?\n/).filter(Boolean);
@@ -17,6 +17,9 @@ for (const ln of lines) {
 }
 const secs = SECTIONS;
 const toSec = d => { const m = d.split(':').map(Number); return m.length === 2 ? m[0] * 60 + m[1] : 0; };
+// effort in seconds: the length on the course page; items without a length get a fixed estimate (see _dayplan.js)
+const EST_SEC = { P: 1200, R: 600, Q: 180, A: 60 };
+const effSec = i => toSec(i.d) > 0 ? toSec(i.d) : (EST_SEC[i.ty] || 0);
 const fmtH = t => t >= 3600 ? Math.floor(t / 3600) + 'h ' + String(Math.round(t % 3600 / 60)).padStart(2, '0') + 'm' : Math.round(t / 60) + ' min';
 secs.forEach(s => { s.sec = s.items.reduce((a, i) => a + toSec(i.d), 0); s.total = fmtH(s.sec); });
 const allItems = secs.reduce((a, s) => a + s.items.length, 0);
@@ -27,8 +30,10 @@ const STATSTR = allItems + ' items: ' + byType.V + ' videos • ' + byType.A + '
 console.log('sections', secs.length, 'items', allItems, 'types', JSON.stringify(byType), 'total', fmtH(TOTAL));
 
 // ---------- 9-week plan (English) ----------
-const WEEKS = require(D + '_en_data.js').WEEKS.map(w => ({ w: w.w, r: w.r, h: w.h, s: w.start, e: w.end, items: w.items }));
 const DAYPLAN = JSON.parse(fs.readFileSync(D + 'dayplan.json', 'utf8')).plan;
+const WEEKS = require(D + '_en_data.js').WEEKS.map((w, i) => ({ w: w.w, r: w.r, h: DAYPLAN[i].h, s: w.start, e: w.end, items: DAYPLAN[i].weekItems }));
+const wk = a => { const w = DAYPLAN.filter(p => p.buf.some(id => a.includes(+id.split('.')[0]))).map(p => p.w); return w.length ? (w[0] === w[w.length - 1] ? 'week ' + w[0] : 'weeks ' + w[0] + '–' + w[w.length - 1]) : ''; };
+const OPTWK = wk([16, 23, 25, 27, 35]), GTWK = wk([18, 19, 20, 21, 22, 26]);
 
 const PART_TITLES = {
   1: 'Part 1 — Foundations and Diagnostic Tests',
@@ -45,7 +50,7 @@ const OPTIONAL = [16, 23, 25, 27, 35];
 
 const DATA = JSON.stringify(secs.map(s => ({
   n: s.n, t: s.title, d: s.desc, part: PART_OF[s.n], opt: OPTIONAL.includes(s.n) ? 1 : 0, dur: s.total,
-  items: s.items.map(i => [i.id, i.t, i.d, i.ty, i.pv, toSec(i.d)])
+  items: s.items.map(i => [i.id, i.t, i.d, i.ty, i.pv, toSec(i.d), effSec(i)])
 })));
 const WEEKDATA = JSON.stringify(WEEKS);
 const PLANDATA = JSON.stringify(DAYPLAN.map(p => ({ w: p.w, s: p.s, e: p.e, days: p.days, buf: p.buf, dayNotes: p.dayNotes })));
@@ -171,13 +176,13 @@ footer a{color:var(--primary-dark)}
 <div class="bar"><i id="barFill"></i></div>
 </div>
 
-<h2 class="part">1. All 35 sections — every lecture listed <small>(tick the box when you finish a lecture; the whole section fills automatically)</small></h2>
+<h2 class="part" id="daily">1. Daily tracking — the 9-week timetable, one card per day <small>(Friday to Thursday: about 80 minutes of lectures and practice on a normal day, a half day with a timed test on Thursday)</small></h2>
+<div class="note">💡 Every lecture of the course is placed in one specific day and the daily load is kept equal across the whole course, so ticking a row here is the same as ticking it in the section list below (the same progress bar updates). Length of an item = the time shown on the course page; practice tasks and role plays without a length count 20 and 10 minutes, quizzes 3 minutes. Sections 16, 23, 25, 27 and 35 are optional and appear in the yellow buffer of ${OPTWK}. Taking the General Training exam? The buffers of ${GTWK} hold sections 18–22 and 26 (Letters) instead of Task 1. <a href="#sections">Jump to the section list ↓</a></div>
+<div class="weeks-grid" id="weeks"></div>
+
+<h2 class="part" id="sections">2. All 35 sections — every lecture listed <small>(tick the box when you finish a lecture; the whole section fills automatically)</small></h2>
 <div class="toc" id="toc"></div>
 <div id="parts"></div>
-
-<h2 class="part">2. The 9-week timetable — each week split into days <small>(Friday to Thursday, about 1.5–2 hours a day plus one timed test each Thursday)</small></h2>
-<div class="note">💡 Every lecture of the course is placed in one specific day, so ticking a row here is the same as ticking it in section 1 (the same progress bar updates). Sections 16, 23, 25, 27 and 35 are optional and appear in the yellow buffer of their week. Taking the General Training exam? The buffer in weeks 6–8 already holds sections 18–22 and 26 (Letters) instead of Task 1.</div>
-<div class="weeks-grid" id="weeks"></div>
 
 <footer>
 <p>Content source: the official course page —
@@ -245,10 +250,10 @@ h+='<div class="count" id="wc'+w.w+'"></div><div class="secbar"><i id="wb'+w.w+'
 h+='<div class="days">';
 p.days.forEach((ids,i)=>{
 const d=new Date(w.s+"T12:00:00");d.setDate(d.getDate()+i);
-let sec=0;ids.forEach(id=>sec+=IMAP[id][5]||0);
+let sec=0;ids.forEach(id=>sec+=IMAP[id][6]||0);
 const notes=(p.dayNotes&&p.dayNotes[i])||[];
 const done=ids.filter(id=>state[id]).length;
-h+='<div class="day" id="d'+w.w+'-'+i+'"><div class="dayhd"><b>'+d.toLocaleDateString("en-US",{weekday:"short",day:"numeric",month:"short"})+(i===6?'<span class="daytag">timed test</span>':'')+'</b><span class="daymeta">'+(ids.length?ids.length+' items • '+Math.floor(sec/60)+' min':'test and practice only')+' • <span id="ds'+w.w+'-'+i+'">'+done+'/'+ids.length+'</span></span></div>';
+h+='<div class="day" id="d'+w.w+'-'+i+'"><div class="dayhd"><b>'+d.toLocaleDateString("en-US",{weekday:"short",day:"numeric",month:"short"})+(notes.some(n=>/^Thursday|^🏆/.test(n))?'<span class="daytag">timed test</span>':'')+'</b><span class="daymeta">'+(ids.length?ids.length+' items • '+Math.round(sec/60)+' min':'test and practice only')+' • <span id="ds'+w.w+'-'+i+'">'+done+'/'+ids.length+'</span></span></div>';
 if(notes.length)notes.forEach(n=>h+='<p class="daynote">'+n+'</p>');
 h+='<div class="dbar"><i id="dbar'+w.w+'-'+i+'"></i></div><ul class="dlist">';
 ids.forEach(id=>h+=dayRow(id));

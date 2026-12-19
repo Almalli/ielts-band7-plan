@@ -1,6 +1,6 @@
 // Verifies the LIVE deployed page (sections + day plan) against the local build
 const fs = require('fs'), crypto = require('crypto'), vm = require('vm');
-const D = 'C:/Users/abade/Documents/New OpenCode Project/ielts-band7-site/';
+const D = __dirname + '/';
 (async () => {
   const local = fs.readFileSync(D + 'index.html');
   const t = await (await fetch('https://almalli.github.io/ielts-band7-plan/index.html?cb=' + Date.now())).text();
