@@ -27,6 +27,9 @@ const TYPE = { V: 'video', Q: 'quiz', P: 'practice', A: 'note', R: 'role play' }
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
 const idMap = {}; secs.forEach(s => s.items.forEach(i => idMap[i.id] = i));
+const CAT = require(D + '_catchup.js');            // Arabic catch-up panel data (dates, ids, minutes, notes)
+const CDAYS = ['الأحد', 'الاثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة', 'السبت'];
+const cdate = iso => { const d = new Date(iso + 'T00:00:00Z'); return d.getUTCFullYear() + '/' + String(d.getUTCMonth() + 1).padStart(2, '0') + '/' + String(d.getUTCDate()).padStart(2, '0') + ' (' + CDAYS[d.getUTCDay()] + ')'; };
 const DNAME = ['Friday', 'Saturday', 'Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday'];
 const TYPE_LABEL = t => TYPE[t] || t;
 const cellItems = ids => ids.map(id => '<b>' + id + '</b> ' + esc(idMap[id].t) + ' <i>(' + (idMap[id].d === '-' ? '—' : idMap[id].d) + ', ' + TYPE_LABEL(idMap[id].ty) + ')</i>').join('<br>');
@@ -49,6 +52,14 @@ DP.forEach(p => {
       ' | ' + (notes ? '*' + notes + '*<br>' : '') + mdItems(ids) + ' |\n';
   });
   if (p.buf.length) md += '| **optional buffer** | ' + p.buf.length + ' items | ' + mdItems(p.buf) + ' |\n';
+});
+
+md += '\n## Catch-up panel (خطة اللحاق)\n\n';
+md += 'Arabic panel in the live site (opened by the "Catch-up plan" button) — ' + CAT.days.length +
+  ' days, ' + CAT.days.reduce((a, d) => a + d.ids.length, 0) + ' items, until ' + CAT.end + '.\n\n';
+CAT.days.forEach(d => {
+  md += '- **' + cdate(d.date) + '** — ' + d.ids.length + ' عناصر • ' + d.min + ' دقيقة • ' +
+    d.ids.map(id => id + ' ' + CAT.items[id][0]).join('، ') + '\n';
 });
 
 md += '\n## All 35 sections with every lecture\n\n';
@@ -88,6 +99,16 @@ DP.forEach(p => {
   if (p.buf.length) h += '<tr><td><b>optional buffer</b></td><td>' + p.buf.length + ' items</td><td>' + cellItems(p.buf) + '</td></tr>';
   h += '</table>';
 });
+h += '<h2 class="arh">Catch-up panel <span class="arright" dir="rtl">خطة اللحاق</span></h2>';
+h += '<p class="meta">Arabic catch-up panel on the live site (button "Catch-up plan"): ' + CAT.days.length +
+  ' days • ' + CAT.days.reduce((a, d) => a + d.ids.length, 0) + ' items • ends ' + CAT.end + '</p>';
+h += '<table dir="rtl"><tr><th>اليوم</th><th>العناصر</th><th>المدة</th><th>ما يُطلب</th></tr>';
+CAT.days.forEach(d => {
+  h += '<tr><td>' + cdate(d.date) + '</td><td dir="ltr">' + d.ids.join(', ') + '</td><td dir="ltr">' + d.min + '</td><td>' +
+    d.ids.map(id => '<b dir="ltr">' + id + '</b> ' + esc(CAT.items[id][0]) + ' <i>(' + (CAT.items[id][1] === '-' ? '—' : CAT.items[id][1]) + ')</i>').join('<br>') +
+    (d.notes.length ? '<br><i>' + esc(d.notes.join(' — ')) + '</i>' : '') + '</td></tr>';
+});
+h += '</table>';
 h += '<h2>All 35 sections with every lecture</h2>';
 h += '<p class="meta">Tick each box when a lecture is finished. Sections marked <b>[optional]</b> can be dropped when you are short of time.</p>';
 secs.forEach(s => {
@@ -115,6 +136,8 @@ const head = '<head><meta charset="utf-8"><style>' +
   '.cnt{color:#666;font-weight:400;font-size:8.5pt}' +
   '.opt{background:#fef3c7;color:#92400e;border-radius:6px;padding:0 6px;font-size:8pt}' +
   '.sec{page-break-inside:auto}' +
+  '.arh{unicode-bidi:embed}.arright{color:#5b21b6;font-weight:700}' +
+  'table[dir="rtl"] th{text-align:right}table[dir="rtl"] td{text-align:right}' +
   '</style></head>';
 fs.writeFileSync(D + 'IELTS_Band7_Tracker_EN.html', '<!DOCTYPE html><html lang="en">' + head + '<body>' + h + '</body></html>', 'utf8');
 console.log('HTML done');
