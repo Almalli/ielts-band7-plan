@@ -36,7 +36,7 @@ const TESTS = [
   { after: { sec: [24] }, t: 'Thursday writing: 2 × Task 1, 20 min each (150+ words) — both are sent for correction' },
   { after: { sec: [29] }, t: 'Thursday writing: 3 × Task 2 in 40 min each (250+ words): Agree/Disagree, then Discussion, then Problem-Solution — all three sent for correction' }
 ];
-const FINAL = { after: { sec: [34] }, t: '🏆 Final Thursday: 3 continuous hours — listening 40 min + reading 60 min + Task 1 and 2 in 60 min + recorded speaking → send it for a full band estimate and the 21 February booking decision' };
+const FINAL = { after: { sec: [34] }, t: '🏆 Final Thursday: 3 continuous hours — listening 40 min + reading 60 min + Task 1 and 2 in 60 min + recorded speaking → send it for a full band estimate and the exam booking decision' };
 
 // ---- notes tied to the lecture they belong to (they follow that lecture to whatever day it lands on) ----
 const ANCH = {
