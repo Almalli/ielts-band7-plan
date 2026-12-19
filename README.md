@@ -15,6 +15,8 @@ course is scheduled in exactly one day.
 | `syllabus_raw.txt` | literal course data: `#N|section title|description|count` then `N.K|lecture title|M:SS|type` |
 | `_en_data.js` | section titles/durations, the 8 part titles and the 9 week dates |
 | `_dayplan.js` | spreads the items evenly over the 63 days, places the Thursday tests and the notes, writes `dayplan.json` (days, buffer, notes, week summaries) |
+| `_catchup.js` | builds `catchup/index.html` (Arabic catch-up tracker: from the last finished lecture, the plan's daily minutes + 45 extra, until the plan is reached); settings `RESUME_AFTER`, `START`, `EXTRA` at the top |
+| `catchup/index.html` | generated catch-up page in its own folder (live at `/catchup/`, not linked from the main page); shares the progress key with `index.html` (same origin), so ticks are shared |
 | `dayplan.json` | generated day plan: `days[7]`, `buf` (optional items), `dayNotes`, `h` and `weekItems` per week |
 | `_en_build2.js` | generates `index_en2_new.html` from the data files |
 | `_en_check2.js` | machine checks: no Arabic, JS syntax, counts, 63 day cards, every item scheduled once |
@@ -30,6 +32,7 @@ Only these files are needed to regenerate everything: `syllabus_raw.txt`, `_en_d
 
 ```
 node _dayplan.js && node _en_build2.js && node _en_check2.js
+node _catchup.js          # rebuild the catch-up page (change RESUME_AFTER / START first)
 node _en_pdf2.js          # printable Markdown/HTML checklist
 node _live_en2.js         # check the live page after pushing
 ```

@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>خطة اللحاق — IELTS Band 7</title>
+<style>
+:root{--p:#7c3aed;--pd:#5b21b6;--bg:#f6f4fb;--card:#fff;--tx:#1f2937;--mu:#6b7280;--bd:#e5e1f0;--g:#059669;--a:#d97706}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:Tahoma,"Segoe UI",Arial,sans-serif;background:var(--bg);color:var(--tx);line-height:1.65}
+.wrap{max-width:900px;margin:0 auto;padding:0 16px 40px}
+header{background:linear-gradient(135deg,#4c1d95,#7c3aed 60%,#a855f7);color:#fff;padding:26px 0 20px}
+header h1{font-size:1.4rem}header p{opacity:.92;margin-top:4px;font-size:.92rem}
+.nav{margin-top:12px;display:flex;gap:8px;flex-wrap:wrap}
+.nav a{background:#fff;color:var(--pd);font-weight:700;font-size:.85rem;padding:6px 14px;border-radius:9px;text-decoration:none}
+.sum{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin:14px 0}
+.box{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:12px 14px}
+.box small{color:var(--mu);display:block;font-size:.78rem}.box b{font-size:1.15rem;color:var(--pd)}
+.box.resume{border-color:#e8c96a;background:#fff7e0}
+.bar{height:10px;background:#e6e0f5;border-radius:99px;overflow:hidden;margin-top:8px}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#7c3aed,#059669);transition:width .3s}
+.habit{background:#f3f0fa;border:1px solid var(--bd);border-radius:12px;padding:10px 14px;font-size:.88rem;margin:10px 0}
+.day{background:var(--card);border:1px solid var(--bd);border-radius:13px;padding:12px 14px;margin:12px 0}
+.day.today{border:2px solid #e8c96a;background:#fffdf5}
+.day.done{background:#eefbf3;border-color:#bfe6cd}
+.day.late{border-color:#f3b4b4}
+.dh{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap}
+.dh b{color:var(--pd);font-size:1.02rem}
+.meta{color:var(--mu);font-size:.8rem}
+.tag{font-size:.7rem;border-radius:6px;padding:1px 8px;margin-inline-start:6px}
+.tag.t{background:#fef3c7;color:#92400e}.tag.l{background:#fee2e2;color:#991b1b}.tag.d{background:#dcfce7;color:#166534}
+.note{font-size:.84rem;color:#4c1d95;background:#f3f0fa;border-radius:8px;padding:5px 10px;margin:6px 0}
+.note.test{background:#fef3c7;color:#92400e}
+ul{list-style:none;margin-top:6px}
+li{display:flex;gap:9px;align-items:flex-start;padding:5px 0;border-bottom:1px dashed #eee6f7;font-size:.9rem}
+li:last-child{border-bottom:none}
+li input{width:17px;height:17px;accent-color:var(--g);cursor:pointer;margin-top:4px;flex:none}
+li .id{color:var(--pd);font-weight:700;font-size:.78rem;direction:ltr;flex:none;min-width:34px}
+li .tt{flex:1;direction:ltr;text-align:left;cursor:pointer}
+li .du{color:var(--mu);font-size:.76rem;direction:ltr;white-space:nowrap}
+li.fin .tt{text-decoration:line-through;color:#9ca3af}
+.end{background:#eefbf3;border:1px solid #bfe6cd;border-radius:12px;padding:12px 14px;margin:16px 0;font-size:.92rem}
+footer{color:var(--mu);font-size:.8rem;text-align:center;margin-top:22px}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<h1>🎯 خطة اللحاق — دورة IELTS Band 7</h1>
+<p id="range"></p>
+<div class="nav"><a href="../index.html#daily">الجدول الأساسي (9 أسابيع) ↗</a><a href="../index.html#sections">قائمة الأقسام ↗</a></div>
+</div></header>
+<div class="wrap">
+<div class="sum">
+<div class="box resume"><small>ارجع إلى</small><b id="resume">—</b><small id="resumeT" dir="ltr" style="text-align:right"></small></div>
+<div class="box"><small>المتبقي من خطة اللحاق</small><b id="left">—</b><div class="bar"><i id="fill"></i></div></div>
+<div class="box"><small>حالتك اليوم</small><b id="status">—</b><small id="statusT"></small></div>
+</div>
+<div class="habit">🔁 عادتان يومياً (غير محسوبتين في الدقائق): 30 دقيقة استماع عام + 15 كلمة من AWL، وتدريب 10 دقائق على الأسماء والتواريخ والأرقام والأسعار والرموز البريدية.<br>⏱ الدقائق المحسوبة = مدة المحاضرات والتمارين المذكورة في الدورة فقط؛ وقت حلّ الأسئلة قبل مشاهدة الحل خارجها.</div>
+<div id="days"></div>
+<div class="end">✅ بعد <b id="endd"></b> تكون قد لحقت بالجدول الأساسي. من اليوم التالي اتبع بطاقات الأيام في <a href="../index.html#daily">الجدول الأساسي</a>.</div>
+<footer>التقدّم يُحفظ تلقائياً في هذا المتصفح، وهو نفسه تقدّم الموقع الرئيسي: علّم هنا فيظهر هناك.</footer>
+</div>
+<script>
+const DATA={"days":[{"date":"2026-12-19","ids":["5.6","5.7","5.8","5.9","5.10","5.11","5.12","5.13","5.14"],"min":122,"notes":["حلّ تمارين Cambridge السبعة (13T1 و9T4 و14T4 و11T3 و16T2 و6T2 و17T1) — 10 أسئلة لكل تمرين — ثم شاهد الحل"],"behind":444},{"date":"2026-12-20","ids":["5.15","5.16","5.17","5.18","5.19","6.1","6.2","6.3","6.4","6.5"],"min":137,"notes":["⏱ اختبار موقوت: الاستماع، القسم الأول من Cambridge 18 في 10 دقائق (10 أسئلة) — الهدف 8/10","القسم 6: التعرّف على لغة الأسئلة، أربع محاضرات استراتيجية، وحزمة الخرائط"],"behind":391},{"date":"2026-12-21","ids":["6.6","6.7","6.8","6.9","6.10","6.11","6.12","6.13","6.14"],"min":129,"notes":["حلّ التمارين الخمسة: Cambridge 9T3 (خريطة) و12T5 و10T4 و Official Guide T2 و Trainer 2 T4","اكتب قائمة مصطلحات الخرائط (30 كلمة فأكثر: north, opposite, adjoining, next to…)","تمارين الخرائط: من 1 إلى 3 اليوم، ثم من 4 إلى 6 ومن 7 إلى 9 في المحاضرتين التاليتين"],"behind":343},{"date":"2026-12-22","ids":["6.15","6.16","7.1","7.2","7.3","7.4","7.5"],"min":119,"notes":["القسم 7: ثلاث محاضرات استراتيجية ثم 7 تمارين: 14T4 و18T3 و Guide T3 و13T1 و Guide T2 و15T3 و8T1","دفتر إعادة الصياغة: 30 سطراً على الأقل (السؤال ↔ السطر في التسجيل) — سطران لكل تمرين"],"behind":301},{"date":"2026-12-23","ids":["7.6","7.7","7.8","7.9","7.10","7.11","8.1","8.2","8.3"],"min":116,"notes":["القسم 8: محاضرة التعرّف ثم 7 تمارين: 13T4 و Guide T6 و8T2 و18T4 و17T4 و7T4 و6T1"],"behind":262},{"date":"2026-12-24","ids":["8.4","8.5","8.6","8.7","8.8","8.9"],"min":88,"notes":["⏱ اختبار الخميس: الاستماع، القسم الثاني كاملاً (10 أسئلة × 10 دقائق) — الهدف 6/10"],"behind":216},{"date":"2026-12-25","ids":["8.10","8.11","9.1","9.2","9.3","9.4","9.5","9.6"],"min":122,"notes":["القسم 9: ثلاث محاضرات MCQ-A ثم أربع MCQ-B — احلّ أولاً ثم شاهد الحل"],"behind":168},{"date":"2026-12-26","ids":["9.7","10.1","10.2","10.3","10.4","11.1","11.2","11.3"],"min":134,"notes":["القسم 10: قاعدة «من كلمة إلى ثلاث كلمات»، الإكمال النحوي، الإملاء","القسم 11: اختباران كاملان (40 سؤالاً في 40 دقيقة لكل منهما) وتصحيحهما بمفاتيح الإجابة الرسمية، ثم تمارين القسم 12 الإضافية (وقتهما خارج الدقائق المحسوبة)"],"behind":119},{"date":"2026-12-27","ids":["11.4","11.5","11.6","11.7","11.8","11.9","11.10","12.1","12.2"],"min":132,"notes":[],"behind":69},{"date":"2026-12-28","ids":["12.3","12.4","12.5","13.1","13.2","13.3","14.1","14.2","14.3","14.4","14.5","14.6","14.7","15.1","15.2","15.3","15.4","15.5"],"min":120,"notes":["القسمان 13 و14: قواعد الأسئلة الدقيقة وتدريب البحث عن المرادفات","بعد كل محاضرة: حلّ 10–15 سؤالاً من النوع نفسه من Cambridge 12 فوراً"],"behind":20},{"date":"2026-12-29","ids":["15.6","15.7","15.8","15.9","15.10","15.11"],"min":100,"notes":[],"behind":0}],"items":{"5.6":["Teaching Section 1 Strategy (Part 3)","15:53","V",16],"5.7":["Guided Practice #1: Section 1 (Part 1) (Book 13 Test 1)","18:38","V",19],"5.8":["Guided Practice #2: Section 1 (Part) 1 (Book 9 Test 4)","11:32","V",12],"5.9":["Guided Practice #3: (Part 1) (Book 14 Test 4)","14:01","V",14],"5.10":["Guided Practice #4: Section 1 (Part 1) (Book 11 Test 3)","12:04","V",12],"5.11":["Guided Practice #5: (Part1) (Book 16 Test 2)","12:11","V",12],"5.12":["Guided Practice #6: Section 1 (Book 6 Test 2 )","9:13","V",9],"5.13":["Guided Practice #7: (Part) 1 (Book 17 Test 1)","8:40","V",9],"5.14":["Live Class: Section 1 (Strategy and Skills Tested Review) Part 1","19:22","V",19],"5.15":["Live Class: Section 1 (Strategy and Skills Tested Review) Part 2","16:42","V",17],"5.16":["Live Class: Section 1 (Strategy and Skills Tested Review) Part 3","5:39","V",6],"5.17":["Live Class: Section 1 (Strategy and Skills Tested Review) Part 4","13:03","V",13],"5.18":["Live Class: Section 1 (Strategy and Skills Tested Review) Part 5","11:33","V",12],"5.19":["Live Class: Section 1 (Strategy and Skills Tested Review) Part 6","11:09","V",11],"6.1":["Listening Section 2 Answer and Question Recognition","13:06","V",13],"6.2":["Teaching Section 2 Strategy (Part 1)","21:29","V",21],"6.3":["Teaching Section 2 Strategy (Part 2)","14:15","V",14],"6.4":["Teaching Section 2 Strategy (Part 3)","14:12","V",14],"6.5":["Teaching Section 2 Strategy (Part 4)","16:03","V",16],"6.6":["Guided Practice #1: Section 2 (Book 9 Test 3 )","15:49","V",16],"6.7":["Guided Practice #2: Section 2 (Book 12 Test 5 )","12:39","V",13],"6.8":["Guided Practice #3: Section 2 (Book 10 Test 4)","13:19","V",13],"6.9":["Guided Practice #4: (Part 2) (Official Cam. Guide to IELTS Test 2","12:17","V",12],"6.10":["Guided Practice #5: (Part 2) (IELTS Trainer 2 Test 4 )","14:21","V",14],"6.11":["Listening Section 2: Map-Diagram Strategy","12:39","V",13],"6.12":["Listening Map Labeling Terminology (Part 1)","11:14","V",11],"6.13":["Listening Map Labeling Terminology (Part 2)","17:09","V",17],"6.14":["Section 2 Map Practices 1 to 3","19:33","V",20],"6.15":["Section 2 Map Practices 4 to 6","19:10","V",19],"6.16":["Section 2 Map Practices 7 to 9","13:52","V",14],"7.1":["Listening Section 3 Answer and Question Recognition","12:05","V",12],"7.2":["Teaching Section 3 Strategy (Part 1)","20:50","V",21],"7.3":["Teaching Section 3 Strategy (Part 2)","17:50","V",18],"7.4":["Teaching Section 3 Strategy (Part 3)","15:23","V",15],"7.5":["Guided Practice #1: Part 3 (Book 14 Test 4 )","19:50","V",20],"7.6":["Guided Practice #2: Part 3 (Book 18 Test 3 )","12:06","V",12],"7.7":["Guided Practice #3: Section 3 (Official Cam. Guide to IELTS Test 3 )","11:57","V",12],"7.8":["Guided Practice #4: Section 3 (Book 13 Test 1 )","13:42","V",14],"7.9":["Guided Practice #5: Section 3 (Official Cam. Guide to IELTS Test 2 )","11:06","V",11],"7.10":["Guided Practice #6: Part 3 (Book 15 Test 3 )","9:51","V",10],"7.11":["Guided Practice #7: Section 3 (Book 8 Test 1 )","14:17","V",14],"8.1":["Listening Section 4 Answer and Question Recognition","8:26","V",8],"8.2":["Guided Practice #1: Section 4 (Book 13 Test 4 )","18:00","V",18],"8.3":["Guided Practice #2: Section 4 (Official Cam. Guide to IELTS Test 6 )","16:14","V",16],"8.4":["Guided Practice #3: Section 4 (Book 8 Test 2 )","14:27","V",14],"8.5":["Guided Practice #4: Part 4 (Book 18 Test 4 )","13:04","V",13],"8.6":["Guided Practice #5: Part 4 (Book 17 Test 4 )","13:02","V",13],"8.7":["Guided Practice #6: Section 4 (Book 7 Test 4 )","14:39","V",15],"8.8":["Guided Practice #7: Section 4 (Book 6 Test 1 )","14:40","V",15],"8.9":["Live Class Recording: Listening Sections 2, 3 and 4 Practice [Part 1]","18:16","V",18],"8.10":["Live Class Recording: Listening Sections 2, 3 and 4 Practice [Part 2]","20:28","V",20],"8.11":["Live Class Recording: Listening Sections 2, 3 and 4 Practice [Part 3]","10:25","V",10],"9.1":["Guided Practice MCQ Focus A Part 1","14:37","V",15],"9.2":["Guided Practice MCQ Focus A Part 2","17:22","V",17],"9.3":["Guided Practice MCQ Focus A Part 3","17:23","V",17],"9.4":["Guided Practice MCQ Focus B Part 1","16:32","V",17],"9.5":["Guided Practice MCQ Focus B Part 2","15:59","V",16],"9.6":["Guided Practice MCQ Focus B Part 3","9:02","V",9],"9.7":["Guided Practice MCQ Focus B Part 4","18:31","V",19],"10.1":["Guided Practice Fill the Blank Focus A Part 1","13:38","V",14],"10.2":["Guided Practice Fill the Blank Focus A Part 2","19:39","V",20],"10.3":["Guided Practice Fill the Blank Focus A Part 3","16:13","V",16],"10.4":["Guided Practice Fill the Blank Focus A Part 4","8:51","V",9],"11.1":["Teacher Guided Practice Exit Test #1 Part 1","17:08","V",17],"11.2":["Teacher Guided Practice Exit Test #1 Part 2","19:44","V",20],"11.3":["Teacher Guided Practice Exit Test #1 Part 3","20:03","V",20],"11.4":["Teacher Guided Practice Exit Test #2 Part 1","16:24","V",16],"11.5":["Teacher Guided Practice Exit Test #2 Part 2","18:13","V",18],"11.6":["Teacher Guided Practice Exit Test #2 Part 3","18:53","V",19],"11.7":["Teacher Guided Practice Exit Test #3 Part 1","14:17","V",14],"11.8":["Teacher Guided Practice Exit Test #3 Part 2","16:33","V",17],"11.9":["Teacher Guided Practice Exit Test #3 Part 3","16:26","V",16],"11.10":["Practice Exit Test #4","0:44","A",1],"12.1":["Assignment: Listening Exit Test #5 (4 Section Test and Review) Part 1","17:15","V",17],"12.2":["Assignment: Listening Exit Test #5 (4 Section Test and Review) Part 2","13:04","V",13],"12.3":["Assignment: Listening Exit Test #5 (4 Section Test and Review) Part 3","12:56","V",13],"12.4":["Assignment: Listening Exit Test #5 (4 Section Test and Review) Part 4","13:19","V",13],"12.5":["Official Listening Mock Tests (6 Total)","0:23","A",0],"13.1":["IELTS Reading Basics Part","6:00","V",6],"13.2":["IELTS Reading Question Types Review","9:17","V",9],"13.3":["Academic Benefits from Watching General Reading Lectures","0:44","V",1],"14.1":["Scanning Strategies for Reading Passages","1:15","V",1],"14.2":["Using ChatGpt to Create Scanning Exercises","4:50","V",5],"14.3":["Teacher Example of Scanning for Matching Vocabulary (Academic)","19:59","V",20],"14.4":["Test 1: Scanning for Matching Vocabulary Language (Academic)","0:54","V",1],"14.5":["Test 2: Scanning for Matching Vocabulary Language (Academic)","0:54","V",1],"14.6":["Test 3: Scanning for Matching Vocabulary Language (Academic)","0:54","V",1],"14.7":["Paraphrase Matcing Quiz 1","","Q",3],"15.1":["Assignment: Academic Reading Diagnostic Test","0:22","A",0],"15.2":["Academic Exam Specific Reading Question Strategies","1:04","V",1],"15.3":["Yes, No, Not Given Question Strategy and Tactics","19:14","V",19],"15.4":["Yes, No, Not Given Example and Analysis 1","15:16","V",15],"15.5":["True, False, Not Given Example and Analysis 2","9:11","V",9],"15.6":["(Y-N-NG) Strategy Application 1 + Analysis (B.10 T1)","20:03","V",20],"15.7":["(Y-N-NG) Strategy Application 2 + Analysis (B.13.T1.P1)","14:42","V",15],"15.8":["(Y-N-NG) Strategy Application 3 + Analysis (B.12 T5)","15:08","V",15],"15.9":["(Y-N-NG) Strategy Application 4 + Analysis (B.15 T2 P3)","15:33","V",16],"15.10":["(Y-N-NG) Strategy Application 5 + Analysis (B.12 T6) P3)","14:44","V",15],"15.11":["True Fasle Not Given Strategy and Answer Application Review Part 1","19:59","V",20]},"end":"2026-12-29"};
+const KEY="ieltsband7lectrack2026";
+let st={};try{st=JSON.parse(localStorage.getItem(KEY)||"{}")}catch(e){st={}}
+const TY={V:"فيديو",Q:"اختبار",P:"تمرين",A:"ملاحظة",R:"role play"};
+const fmt=iso=>new Date(iso+"T12:00:00").toLocaleDateString("ar-JO-u-nu-latn",{weekday:"long",day:"numeric",month:"long"});
+const todayIso=(()=>{const n=new Date();return n.getFullYear()+"-"+String(n.getMonth()+1).padStart(2,"0")+"-"+String(n.getDate()).padStart(2,"0")})();
+const all=DATA.days.flatMap(d=>d.ids);
+const totalMin=all.reduce((a,id)=>a+DATA.items[id][3],0);
+document.getElementById("range").textContent="من "+fmt(DATA.days[0].date)+" إلى "+fmt(DATA.end)+" • نحو ساعتين يومياً • ترتيب الدورة محفوظ دون قفز";
+document.getElementById("endd").textContent=fmt(DATA.end);
+function build(){
+const host=document.getElementById("days");
+DATA.days.forEach((d,i)=>{
+let h='<div class="day" id="d'+i+'"><div class="dh"><b>'+fmt(d.date)+'<span class="tag t" id="tt'+i+'"></span></b><span class="meta">'+d.ids.length+' عناصر • '+d.min+' دقيقة • <span id="c'+i+'"></span></span></div>';
+d.notes.forEach(n=>h+='<div class="note'+(n.startsWith("⏱")?' test':'')+'">'+n+'</div>');
+h+='<ul>';
+d.ids.forEach(id=>{const it=DATA.items[id];h+='<li data-k="'+id+'"><input type="checkbox" data-k="'+id+'"><span class="id">'+id+'</span><span class="tt">'+it[0]+' <small style="color:#7c3aed">'+(TY[it[2]]||it[2])+'</small></span><span class="du">'+(it[1]||"-")+'</span></li>'});
+h+='</ul></div>';
+host.insertAdjacentHTML("beforeend",h);
+});
+document.querySelectorAll("input[data-k]").forEach(cb=>cb.addEventListener("change",e=>{
+const k=e.target.dataset.k;if(e.target.checked)st[k]=1;else delete st[k];
+try{localStorage.setItem(KEY,JSON.stringify(st))}catch(x){}
+refresh();
+}));
+refresh();
+}
+function refresh(){
+document.querySelectorAll("input[data-k]").forEach(cb=>{const on=!!st[cb.dataset.k];cb.checked=on;cb.closest("li").classList.toggle("fin",on)});
+let leftMin=0,doneMin=0,lateN=0,lateMin=0,todayMin=0;
+DATA.days.forEach((d,i)=>{
+const done=d.ids.filter(id=>st[id]).length,el=document.getElementById("d"+i);
+document.getElementById("c"+i).textContent=done+"/"+d.ids.length;
+el.classList.remove("today","done","late");
+const tag=document.getElementById("tt"+i);tag.className="tag";tag.textContent="";
+const complete=done===d.ids.length;
+if(complete){el.classList.add("done");tag.classList.add("d");tag.textContent="مكتمل ✓"}
+else if(d.date<todayIso){el.classList.add("late");tag.classList.add("l");tag.textContent="متأخر"}
+else if(d.date===todayIso){el.classList.add("today");tag.classList.add("t");tag.textContent="اليوم"}
+d.ids.forEach(id=>{const m=DATA.items[id][3];if(st[id])doneMin+=m;else{leftMin+=m;if(d.date<todayIso){lateN++;lateMin+=m}if(d.date===todayIso)todayMin+=m}});
+});
+const first=all.find(id=>!st[id]);
+document.getElementById("resume").textContent=first||"أنهيت الخطة 🎉";
+document.getElementById("resumeT").textContent=first?DATA.items[first][0]:"";
+const h=Math.floor(leftMin/60),m=leftMin%60;
+document.getElementById("left").textContent=all.filter(id=>!st[id]).length+" عنصر • "+(h?h+" س ":"")+m+" د";
+document.getElementById("fill").style.width=Math.round(doneMin/totalMin*100)+"%";
+const s=document.getElementById("status"),t=document.getElementById("statusT");
+if(!first){s.textContent="تمت الخطة";t.textContent=""}
+else if(lateN){s.textContent="متأخر عن الخطة";t.textContent=lateN+" عنصر ("+lateMin+" دقيقة) من أيام سابقة"}
+else if(todayIso<DATA.days[0].date){s.textContent="لم تبدأ بعد";t.textContent="تبدأ الخطة "+fmt(DATA.days[0].date)}
+else{s.textContent="على الخطة ✓";t.textContent=todayMin?"بقي اليوم "+todayMin+" دقيقة":"أنهيت حصة اليوم"}
+}
+build();
+</script>
+</body>
+</html>
