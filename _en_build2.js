@@ -199,7 +199,7 @@ footer a{color:var(--primary-dark)}
 </div>
 <p class="dates">📅 Plan: Friday 11 December 2026 → Friday 11 February 2027 — 9 weeks • tick a row when a lecture is done</p>
 <a class="btn-course" href="https://www.udemy.com/course/ielts-band-7-preparation-course/" target="_blank" rel="noopener">Open the course on Udemy →</a>
-<a class="btn-catchup" href="/catchup/">Arabic catch-up tracker →</a>
+<a class="btn-catchup" href="#catchup" id="headCatch">⏰ Catch-up plan (Arabic) →</a>
 </div>
 </header>
 
@@ -271,6 +271,7 @@ h+='</ul></div>';
 host.insertAdjacentHTML("beforeend",h);
 });
 document.getElementById("catchBtn").onclick=()=>setCatch(document.getElementById("catchup").hidden);
+document.getElementById("headCatch").onclick=e=>{e.preventDefault();setCatch(true);setTimeout(()=>{const p=document.getElementById("catchup");if(p)p.scrollIntoView({behavior:"smooth"});},60);};
 document.getElementById("catchClose").onclick=()=>{setCatch(false);window.scrollTo({top:0,behavior:"smooth"})};
 if(typeof location!=="undefined"&&location.hash==="#catchup"){setCatch(true);}
 }
