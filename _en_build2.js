@@ -55,6 +55,8 @@ const DATA = JSON.stringify(secs.map(s => ({
 const WEEKDATA = JSON.stringify(WEEKS);
 const PLANDATA = JSON.stringify(DAYPLAN.map(p => ({ w: p.w, s: p.s, e: p.e, days: p.days, buf: p.buf, dayNotes: p.dayNotes })));
 const PARTT = JSON.stringify(PART_TITLES);
+const CATCH = require(D + '_catchup.js');
+const CATCHDATA = JSON.stringify({ days: CATCH.days, items: CATCH.items, end: CATCH.end });
 
 const PAGE = `<!DOCTYPE html>
 <html lang="en">
@@ -143,6 +145,38 @@ li.fin .lt{text-decoration:line-through;color:#9ca3af}
 .note{background:#fff7e0;border:1px solid #e8c96a;border-radius:10px;padding:10px 14px;font-size:.9rem;margin:14px 0}
 .toc{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}
 .toc a{background:#ede9fe;color:var(--primary-dark);border-radius:8px;padding:3px 9px;font-size:.78rem;text-decoration:none;font-weight:600}
+.catchbar{margin:12px 0 4px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.catchbtn{background:#fff7e0;color:#92400e;border:1px solid #e8c96a;border-radius:10px;padding:8px 16px;font-size:.92rem;font-weight:700;cursor:pointer}
+.catchbtn.on{background:#fde68a}
+.catchhint{font-size:.85rem;color:var(--muted)}
+.catchpanel{background:#fffdf5;border:2px solid #e8c96a;border-radius:14px;padding:14px 16px;margin:10px 0 18px;font-family:Tahoma,"Segoe UI",Arial,sans-serif}
+.catchpanel[hidden]{display:none}
+.catchpanel h2{font-size:1.15rem;color:var(--primary-dark)}
+.catchpanel .crange{color:var(--muted);font-size:.85rem;margin:2px 0 8px}
+.csum{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:9px;margin:8px 0}
+.cbox{background:#fff;border:1px solid var(--border);border-radius:11px;padding:9px 12px}
+.cbox small{color:var(--muted);display:block;font-size:.76rem}.cbox b{font-size:1.05rem;color:var(--primary-dark)}
+.cbox.res{background:#fff7e0;border-color:#e8c96a}
+.chabit{background:#f3f0fa;border:1px solid var(--border);border-radius:10px;padding:8px 12px;font-size:.84rem;margin:8px 0}
+.cday{background:#fff;border:1px solid var(--border);border-radius:12px;padding:10px 12px;margin:10px 0}
+.cday.today{border:2px solid #e8c96a;background:#fffdf5}.cday.done{background:#eefbf3;border-color:#bfe6cd}.cday.late{border-color:#f3b4b4}
+.cdh{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap}
+.cdh b{color:var(--primary-dark)}
+.cmeta{color:var(--muted);font-size:.78rem}
+.ctag{font-size:.7rem;border-radius:6px;padding:1px 8px;margin-inline-start:6px}
+.ctag.t{background:#fef3c7;color:#92400e}.ctag.l{background:#fee2e2;color:#991b1b}.ctag.d{background:#dcfce7;color:#166534}
+.cnote{font-size:.82rem;color:#4c1d95;background:#f3f0fa;border-radius:8px;padding:4px 10px;margin:5px 0}
+.cnote.test{background:#fef3c7;color:#92400e}
+.cday ul{list-style:none;margin-top:5px}
+.cday li{display:flex;gap:9px;align-items:flex-start;padding:4px 0;border-bottom:1px dashed #eee6f7;font-size:.88rem}
+.cday li:last-child{border-bottom:none}
+.cday li input{width:16px;height:16px;accent-color:var(--green);cursor:pointer;margin-top:3px;flex:none}
+.cday .cid{color:var(--primary-dark);font-weight:700;font-size:.76rem;direction:ltr;flex:none;min-width:34px}
+.cday .ctt{flex:1;direction:ltr;text-align:left}
+.cday .cdu{color:var(--muted);font-size:.74rem;direction:ltr;white-space:nowrap}
+.cday li.fin .ctt{text-decoration:line-through;color:#9ca3af}
+.cend{background:#eefbf3;border:1px solid #bfe6cd;border-radius:10px;padding:9px 12px;margin-top:10px;font-size:.88rem}
+.cclose{background:#fee2e2;color:#991b1b;border:none;border-radius:8px;padding:5px 12px;font-weight:700;cursor:pointer;margin-top:8px}
 footer{text-align:center;margin:34px 0 20px;color:var(--muted);font-size:.85rem}
 footer a{color:var(--primary-dark)}
 #toTop{position:fixed;bottom:22px;right:22px;width:42px;height:42px;border-radius:50%;border:none;background:var(--primary);color:#fff;font-size:1.1rem;cursor:pointer;opacity:0;pointer-events:none;transition:opacity .25s;box-shadow:0 6px 18px rgba(76,29,149,.3)}
@@ -178,6 +212,21 @@ footer a{color:var(--primary-dark)}
 <div class="bar"><i id="barFill"></i></div>
 </div>
 
+<!--AR--><div class="catchbar"><button id="catchBtn" class="catchbtn" type="button" aria-expanded="false">🎯 Catch-up plan — خطة اللحاق</button><span class="catchhint" id="catchHint"></span></div>
+<div id="catchup" class="catchpanel" dir="rtl" hidden>
+<h2>🎯 خطة اللحاق — من حيث وقفت إلى الجدول الأساسي</h2>
+<p class="crange" id="catchRange"></p>
+<div class="csum">
+<div class="cbox res"><small>ارجع إلى</small><b id="catchResume">—</b><small id="catchResumeT" dir="ltr" style="text-align:right"></small></div>
+<div class="cbox"><small>المتبقي من خطة اللحاق</small><b id="catchLeft">—</b><div class="secbar"><i id="catchFill"></i></div></div>
+<div class="cbox"><small>حالتك اليوم</small><b id="catchStatus">—</b><small id="catchStatusT"></small></div>
+</div>
+<div class="chabit">🔁 عادتان يومياً (غير محسوبتين في الدقائق): 30 دقيقة استماع عام + 15 كلمة من AWL، وتدريب 10 دقائق على الأسماء والتواريخ والأرقام والأسعار والرموز البريدية.<br>⏱ الدقائق المحسوبة = مدة المحاضرات والتمارين المذكورة في الدورة فقط؛ وقت حلّ الأسئلة قبل مشاهدة الحل خارجها. التعليم هنا هو نفسه التعليم في الجدول والأقسام أدناه.</div>
+<div id="catchDays"></div>
+<div class="cend">✅ بعد <b id="catchEnd"></b> تكون قد لحقت بالجدول الأساسي، ثم اتبع بطاقات الأيام في الجدول أدناه.</div>
+<button class="cclose" type="button" id="catchClose">إخفاء خطة اللحاق ↑</button>
+</div><!--/AR-->
+
 <h2 class="part" id="daily">1. Daily tracking — the 9-week timetable, one card per day <small>(Friday to Thursday: about 80 minutes of lectures and practice on a normal day, a half day with a timed test on Thursday)</small></h2>
 <div class="note">💡 Every lecture of the course is placed in one specific day and the daily load is kept equal across the whole course, so ticking a row here is the same as ticking it in the section list below (the same progress bar updates). Length of an item = the time shown on the course page; practice tasks and role plays without a length count 20 and 10 minutes, quizzes 3 minutes. Sections 16, 23, 25, 27 and 35 are optional and appear in the yellow buffer of ${OPTWK}. Taking the General Training exam? The buffers of ${GTWK} hold sections 18–22 and 26 (Letters) instead of Task 1. <a href="#sections">Jump to the section list ↓</a></div>
 <div class="weeks-grid" id="weeks"></div>
@@ -198,6 +247,58 @@ const SECTIONS=${DATA};
 const WEEKS=${WEEKDATA};
 const PARTT=${PARTT};
 const PLAN=${PLANDATA};
+/*AR*/
+const CATCH=${CATCHDATA};
+const CTY={V:"فيديو",Q:"اختبار",P:"تمرين",A:"ملاحظة",R:"role play"};
+const CALL=CATCH.days.flatMap(d=>d.ids);
+let CTOT=0;CALL.forEach(id=>CTOT+=CATCH.items[id][3]);
+function cfmt(iso){return new Date(iso+"T12:00:00").toLocaleDateString("ar-JO-u-nu-latn",{weekday:"long",day:"numeric",month:"long"})}
+function cToday(){const n=new Date();return n.getFullYear()+"-"+String(n.getMonth()+1).padStart(2,"0")+"-"+String(n.getDate()).padStart(2,"0")}
+function setCatch(open){
+document.getElementById("catchup").hidden=!open;
+const b=document.getElementById("catchBtn");b.setAttribute("aria-expanded",String(open));b.classList.toggle("on",open);
+}
+function renderCatch(){
+const host=document.getElementById("catchDays");
+document.getElementById("catchRange").textContent="من "+cfmt(CATCH.days[0].date)+" إلى "+cfmt(CATCH.end)+" • نحو ساعتين يومياً • ترتيب الدورة محفوظ دون قفز";
+document.getElementById("catchEnd").textContent=cfmt(CATCH.end);
+CATCH.days.forEach((d,i)=>{
+let h='<div class="cday" id="cd'+i+'"><div class="cdh"><b>'+cfmt(d.date)+'<span class="ctag" id="ctg'+i+'"></span></b><span class="cmeta">'+d.ids.length+' عناصر • '+d.min+' دقيقة • <span id="cc'+i+'"></span></span></div>';
+d.notes.forEach(n=>h+='<div class="cnote'+(n.charAt(0)==="⏱"?' test':'')+'">'+n+'</div>');
+h+='<ul>';
+d.ids.forEach(id=>{const it=CATCH.items[id];h+='<li data-k="'+id+'"><input type="checkbox" data-k="'+id+'"><span class="cid">'+id+'</span><span class="ctt">'+it[0]+' <small style="color:#7c3aed">'+(CTY[it[2]]||it[2])+'</small></span><span class="cdu">'+(it[1]||"-")+'</span></li>'});
+h+='</ul></div>';
+host.insertAdjacentHTML("beforeend",h);
+});
+document.getElementById("catchBtn").onclick=()=>setCatch(document.getElementById("catchup").hidden);
+document.getElementById("catchClose").onclick=()=>{setCatch(false);window.scrollTo({top:0,behavior:"smooth"})};
+if(typeof location!=="undefined"&&location.hash==="#catchup"){setCatch(true);}
+}
+function refreshCatch(){
+const td=cToday();let leftMin=0,doneMin=0,lateN=0,lateMin=0,todayMin=0;
+CATCH.days.forEach((d,i)=>{
+const done=d.ids.filter(id=>state[id]).length,el=document.getElementById("cd"+i);
+document.getElementById("cc"+i).textContent=done+"/"+d.ids.length;
+el.classList.remove("today","done","late");
+const tag=document.getElementById("ctg"+i);tag.className="ctag";tag.textContent="";
+if(done===d.ids.length){el.classList.add("done");tag.classList.add("d");tag.textContent="مكتمل ✓"}
+else if(d.date<td){el.classList.add("late");tag.classList.add("l");tag.textContent="متأخر"}
+else if(d.date===td){el.classList.add("today");tag.classList.add("t");tag.textContent="اليوم"}
+d.ids.forEach(id=>{const m=CATCH.items[id][3];if(state[id])doneMin+=m;else{leftMin+=m;if(d.date<td){lateN++;lateMin+=m}if(d.date===td)todayMin+=m}});
+});
+const first=CALL.find(id=>!state[id]);
+document.getElementById("catchResume").textContent=first||"أنهيت الخطة 🎉";
+document.getElementById("catchResumeT").textContent=first?CATCH.items[first][0]:"";
+const hh=Math.floor(leftMin/60),mm=leftMin%60;
+document.getElementById("catchLeft").textContent=CALL.filter(id=>!state[id]).length+" عنصر • "+(hh?hh+" س ":"")+mm+" د";
+document.getElementById("catchFill").style.width=Math.round(doneMin/CTOT*100)+"%";
+const s=document.getElementById("catchStatus"),t=document.getElementById("catchStatusT"),hint=document.getElementById("catchHint");
+if(!first){s.textContent="تمت الخطة";t.textContent="";hint.textContent="أنهيت خطة اللحاق 🎉"}
+else if(lateN){s.textContent="متأخر عن الخطة";t.textContent=lateN+" عنصر ("+lateMin+" دقيقة) من أيام سابقة";hint.textContent="متأخر: "+lateMin+" دقيقة"}
+else if(td<CATCH.days[0].date){s.textContent="لم تبدأ بعد";t.textContent="تبدأ الخطة "+cfmt(CATCH.days[0].date);hint.textContent=""}
+else{s.textContent="على الخطة ✓";t.textContent=todayMin?"بقي اليوم "+todayMin+" دقيقة":"أنهيت حصة اليوم";hint.textContent=todayMin?"بقي اليوم "+todayMin+" دقيقة":"أنهيت حصة اليوم ✓"}
+}
+/*/AR*/
 const KEY="ieltsband7lectrack2026";
 let state={};
 try{state=JSON.parse(localStorage.getItem(KEY)||"{}")}catch(e){state={}}
@@ -270,6 +371,7 @@ h+='</ul></details>';
 h+='</div>';
 weeksEl.insertAdjacentHTML("beforeend",h);
 });
+renderCatch();
 document.querySelectorAll('input[data-k]').forEach(cb=>cb.addEventListener("change",e=>{
 const k=e.target.dataset.k;
 if(e.target.checked)state[k]=1;else delete state[k];
@@ -318,6 +420,7 @@ if(ids.length&&ids.every(k=>state[k]))day.classList.add("done");
 }
 });
 });
+refreshCatch();
 }
 function resetAll(){if(confirm("Reset all lecture progress?")){state={};localStorage.setItem(KEY,"{}");location.reload()}}
 render();

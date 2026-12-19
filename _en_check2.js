@@ -4,9 +4,11 @@ const D = __dirname + '/';
 const f = process.argv[2] || 'index_en2_new.html';
 const out = fs.readFileSync(D + f, 'utf8');
 
-if (/[\u0600-\u06FF]/.test(out)) throw new Error('Arabic characters present');
-if (/dir="rtl"/.test(out)) throw new Error('rtl present');
-console.log('ENGLISH ONLY: ok');
+// Arabic is allowed only inside the catch-up panel (marked <!--AR-->…<!--/AR--> and /*AR*/…/*/AR*/)
+const outEn = out.replace(/<!--AR-->[\s\S]*?<!--\/AR-->/g, '').replace(/\/\*AR\*\/[\s\S]*?\/\*\/AR\*\//g, '');
+if (/[\u0600-\u06FF]/.test(outEn)) throw new Error('Arabic characters present outside the catch-up panel');
+if (/dir="rtl"/.test(outEn)) throw new Error('rtl present outside the catch-up panel');
+console.log('ENGLISH ONLY: ok (Arabic only inside the catch-up panel)');
 
 const scripts = [...out.matchAll(/<script>([\s\S]*?)<\/script>/g)].map(m => m[1]);
 if (scripts.length !== 2) throw new Error('script blocks=' + scripts.length);
@@ -46,12 +48,13 @@ global.localStorage = { getItem: () => null, setItem: () => { } };
 global.document = {
   getElementById: id => els[id] || (els[id] = {
     innerHTML: '', style: {}, textContent: '',
-    classList: { add() { }, toggle() { } },
+    classList: { add() { }, remove() { }, toggle() { } }, setAttribute() { }, hidden: true,
     insertAdjacentHTML(_, h) { if (id === 'parts') hp += h; if (id === 'weeks') hw += h; if (id === 'toc') toc += h; }
   }),
   querySelectorAll: () => []
 };
 global.window = { addEventListener: () => { }, scrollTo: () => { } };
+global.location = { hash: '' };
 global.confirm = () => false;
 new vm.Script(scripts[0]).runInNewContext(globalThis, { console });
 
@@ -81,4 +84,12 @@ const av = a => a.reduce((x, y) => x + y, 0) / a.length;
 if (Math.min(...norm) < av(norm) * 0.75 || Math.max(...norm) > av(norm) * 1.25) throw new Error('daily load not balanced: ' + Math.min(...norm) + '..' + Math.max(...norm));
 if (Math.max(...half) > av(norm) * 0.75) throw new Error('test days too heavy');
 console.log('BALANCE OK: normal days ' + Math.round(Math.min(...norm)) + '–' + Math.round(Math.max(...norm)) + ' min (avg ' + Math.round(av(norm)) + '), test days ' + Math.round(Math.min(...half)) + '–' + Math.round(Math.max(...half)) + ' min');
+// catch-up panel: hidden behind a button, placed before the daily tracking, 11 day cards, all items belong to the course
+if (out.indexOf('id="catchBtn"') < 0 || out.indexOf('id="catchup"') < 0 || out.indexOf('id="catchBtn"') > out.indexOf('id="daily"')) throw new Error('catch-up button/panel missing or misplaced');
+if (!/id="catchup"[^>]*\bhidden\b/.test(out)) throw new Error('catch-up panel must be hidden by default');
+const CT = JSON.parse(scripts[0].match(/const CATCH=(\{[\s\S]*?\});\nconst CTY/)[1]);
+if (CT.days.length < 5) throw new Error('catch-up days=' + CT.days.length);
+CT.days.flatMap(d => d.ids).forEach(id => { if (!allIds.has(id)) throw new Error('catch-up item not in course: ' + id); });
+if (new Set(CT.days.flatMap(d => d.ids)).size !== CT.days.flatMap(d => d.ids).length) throw new Error('catch-up item twice');
+console.log('CATCH-UP OK: button + hidden panel before the daily tracking, ' + CT.days.length + ' days, ' + CT.days.reduce((a, d) => a + d.ids.length, 0) + ' items, ends ' + CT.end);
 console.log('ALL CHECKS PASSED');
