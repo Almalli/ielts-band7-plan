@@ -1,0 +1,12 @@
+const fs = require('fs'), D = __dirname + '/';
+const r = JSON.parse(fs.readFileSync(D + 'routine.json', 'utf8'));
+const items = {}; let sec;
+fs.readFileSync(D + 'syllabus_raw.txt', 'utf8').split(/\r?\n/).filter(Boolean).forEach(l => { const p = l.split('|'); if (!p[0].startsWith('#')) items[p[0]] = [p[1], p[2] === '-' ? '' : p[2], (p[3] || '').replace('*', '')]; });
+const ids = new Set(r.days.flatMap(d => d.course.ids || []));
+const used = {}; ids.forEach(id => used[id] = items[id]);
+const tpl = fs.readFileSync(D + '_routine_tpl.html', 'utf8');
+const j = o => JSON.stringify(o).replace(/</g, '\\u003c');
+const html = tpl.replace('/*DATA*/null', () => j(r)).replace('/*ITEMS*/null', () => j(used));
+fs.mkdirSync(D + 'routine', { recursive: true });
+fs.writeFileSync(D + 'routine/index.html', html);
+console.log('routine/index.html bytes', html.length, 'days', r.days.length, 'course items', ids.size);
