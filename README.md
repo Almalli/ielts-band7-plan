@@ -14,9 +14,9 @@ course is scheduled in exactly one day.
 | `index.html` | the deployed page (generated — do not edit by hand) |
 | `syllabus_raw.txt` | literal course data: `#N|section title|description|count` then `N.K|lecture title|M:SS|type` |
 | `_en_data.js` | section titles/durations, the 8 part titles and the 9 week dates |
-| `_dayplan.js` | spreads the items evenly over the 63 days, places the Thursday tests and the notes, writes `dayplan.json` (days, buffer, notes, week summaries) |
-| `_catchup.js` | catch-up plan data (Arabic): from the last finished lecture, the plan's daily minutes + 45 extra, until the plan is reached; settings `RESUME_AFTER`, `START`, `EXTRA` at the top. `_en_build2.js` embeds it in `index.html` behind the **Catch-up plan** button (hidden panel, `#catchup`); ticks are the same ticks as in the day cards and sections |
-| `catchup/index.html` | tiny redirect to `index.html#catchup` (keeps the first link working); written by `node _catchup.js` |
+| `_dayplan.js` | lays the items over the 9 x 7 days (Sunday 20 Dec 2026 → Saturday 20 Feb 2027 = exam day): day 0 holds the finished items 1.1–6.5, days 1–61 take the course items of `routine.json` (so this page and `routine/` always agree), optional sections go to the weekly buffer, plus the 21 Jan checkpoint and the 18 Feb final mock; writes `dayplan.json` |
+| `_catchup.js` (retired: its panel was replaced by a link to `routine/`; it only writes the redirect `catchup/index.html`) | catch-up plan data (Arabic): from the last finished lecture, the plan's daily minutes + 45 extra, until the plan is reached; settings `RESUME_AFTER`, `START`, `EXTRA` at the top. `_en_build2.js` embeds it in `index.html` behind the **Catch-up plan** button (hidden panel, `#catchup`); ticks are the same ticks as in the day cards and sections |
+| `catchup/index.html` | tiny redirect to `routine/` (keeps the old catch-up link working); written by `node _catchup.js` |
 | `dayplan.json` | generated day plan: `days[7]`, `buf` (optional items), `dayNotes`, `h` and `weekItems` per week |
 | `_en_build2.js` | generates `index_en2_new.html` from the data files |
 | `_en_check2.js` | machine checks: no Arabic, JS syntax, counts, 63 day cards, every item scheduled once |
@@ -32,7 +32,7 @@ Only these files are needed to regenerate everything: `syllabus_raw.txt`, `_en_d
 
 ```
 node _dayplan.js && node _en_build2.js && node _en_check2.js
-# catch-up plan: edit RESUME_AFTER / START in _catchup.js, then run _en_build2.js again
+# daily routine page: node _routine.js && node _routine_site.js (routine.json feeds _dayplan.js, so rerun _dayplan.js after it)
 node _en_pdf2.js          # printable Markdown/HTML checklist
 node _live_en2.js         # check the live page after pushing
 ```

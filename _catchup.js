@@ -64,7 +64,7 @@ module.exports = data;
 if (require.main === module) {
   // the old stand-alone page now just forwards to the button panel in the main page
   fs.mkdirSync(D + 'catchup', { recursive: true });
-  fs.writeFileSync(D + 'catchup/index.html', '<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta http-equiv="refresh" content="0;url=../index.html#catchup"><title>Catch-up plan</title></head><body><p>Redirecting to the <a href="../index.html#catchup">catch-up plan</a> in the main tracker…</p><script>location.replace("../index.html#catchup")</script></body></html>\n', 'utf8');
+  fs.writeFileSync(D + 'catchup/index.html', '<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta http-equiv="refresh" content="0;url=../routine/"><title>Catch-up plan</title></head><body><p>Redirecting to the <a href="../routine/">daily routine</a>…</p><script>location.replace("../routine/")</script></body></html>\n', 'utf8');
   console.log(days.length, 'days |', days.reduce((a, d) => a + d.ids.length, 0), 'items');
   days.forEach(d => console.log(d.date, d.ids[0], '-', d.ids[d.ids.length - 1], d.ids.length, 'items', d.min, 'min | behind', d.behind, '| notes', d.notes.length));
 }

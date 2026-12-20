@@ -55,8 +55,6 @@ const DATA = JSON.stringify(secs.map(s => ({
 const WEEKDATA = JSON.stringify(WEEKS);
 const PLANDATA = JSON.stringify(DAYPLAN.map(p => ({ w: p.w, s: p.s, e: p.e, days: p.days, buf: p.buf, dayNotes: p.dayNotes })));
 const PARTT = JSON.stringify(PART_TITLES);
-const CATCH = require(D + '_catchup.js');
-const CATCHDATA = JSON.stringify({ days: CATCH.days, items: CATCH.items, end: CATCH.end });
 
 const PAGE = `<!DOCTYPE html>
 <html lang="en">
@@ -197,9 +195,9 @@ footer a{color:var(--primary-dark)}
 <span class="stat">👥 271,754 students</span>
 <span class="stat" id="statLeft"></span>
 </div>
-<p class="dates">📅 Plan: Friday 11 December 2026 → Friday 11 February 2027 — 9 weeks • tick a row when a lecture is done</p>
+<p class="dates">📅 Plan: Sunday 20 December 2026 → Saturday 20 February 2027 (exam day) — 9 weeks • tick a row when a lecture is done • restarted on 20 December: items 1.1 – 6.5 are finished</p>
 <a class="btn-course" href="https://www.udemy.com/course/ielts-band-7-preparation-course/" target="_blank" rel="noopener">Open the course on Udemy →</a>
-<a class="btn-catchup" href="#catchup" id="headCatch">⏰ Catch-up plan (Arabic) →</a>
+<a class="btn-catchup" href="routine/" id="headRoutine">📅 Daily routine (Arabic) →</a>
 </div>
 </header>
 
@@ -212,22 +210,9 @@ footer a{color:var(--primary-dark)}
 <div class="bar"><i id="barFill"></i></div>
 </div>
 
-<!--AR--><div class="catchbar"><button id="catchBtn" class="catchbtn" type="button" aria-expanded="false">🎯 Catch-up plan — خطة اللحاق</button><span class="catchhint" id="catchHint"></span></div>
-<div id="catchup" class="catchpanel" dir="rtl" hidden>
-<h2>🎯 خطة اللحاق — من حيث وقفت إلى الجدول الأساسي</h2>
-<p class="crange" id="catchRange"></p>
-<div class="csum">
-<div class="cbox res"><small>ارجع إلى</small><b id="catchResume">—</b><small id="catchResumeT" dir="ltr" style="text-align:right"></small></div>
-<div class="cbox"><small>المتبقي من خطة اللحاق</small><b id="catchLeft">—</b><div class="secbar"><i id="catchFill"></i></div></div>
-<div class="cbox"><small>حالتك اليوم</small><b id="catchStatus">—</b><small id="catchStatusT"></small></div>
-</div>
-<div class="chabit">🔁 عادتان يومياً (غير محسوبتين في الدقائق): 30 دقيقة استماع عام + 15 كلمة من AWL، وتدريب 10 دقائق على الأسماء والتواريخ والأرقام والأسعار والرموز البريدية.<br>⏱ الدقائق المحسوبة = مدة المحاضرات والتمارين المذكورة في الدورة فقط؛ وقت حلّ الأسئلة قبل مشاهدة الحل خارجها. التعليم هنا هو نفسه التعليم في الجدول والأقسام أدناه.</div>
-<div id="catchDays"></div>
-<div class="cend">✅ بعد <b id="catchEnd"></b> تكون قد لحقت بالجدول الأساسي، ثم اتبع بطاقات الأيام في الجدول أدناه.</div>
-<button class="cclose" type="button" id="catchClose">إخفاء خطة اللحاق ↑</button>
-</div><!--/AR-->
+<!--AR--><div class="catchbar"><a id="routineBtn" class="catchbtn" href="routine/" dir="rtl" style="text-decoration:none;display:inline-block">📅 روتين اليوم — الجدول اليومي الكامل (دورة + مفردات + تدريب + قواعد + كتابة)</a></div><!--/AR-->
 
-<h2 class="part" id="daily">1. Daily tracking — the 9-week timetable, one card per day <small>(Friday to Thursday: about 80 minutes of lectures and practice on a normal day, a half day with a timed test on Thursday)</small></h2>
+<h2 class="part" id="daily">1. Daily tracking — the 9-week timetable, one card per day <small>(Sunday to Saturday: about 70 minutes of lectures on a normal day from 21 December; the extra practice of each day is on the <a href="routine/">daily routine page</a>; Thursday 21 January is the checkpoint and Thursday 18 February the final mock)</small></h2>
 <div class="note">💡 Every lecture of the course is placed in one specific day and the daily load is kept equal across the whole course, so ticking a row here is the same as ticking it in the section list below (the same progress bar updates). Length of an item = the time shown on the course page; practice tasks and role plays without a length count 20 and 10 minutes, quizzes 3 minutes. Sections 16, 23, 25, 27 and 35 are optional and appear in the yellow buffer of ${OPTWK}. Taking the General Training exam? The buffers of ${GTWK} hold sections 18–22 and 26 (Letters) instead of Task 1. <a href="#sections">Jump to the section list ↓</a></div>
 <div class="weeks-grid" id="weeks"></div>
 
@@ -238,7 +223,7 @@ footer a{color:var(--primary-dark)}
 <footer>
 <p>Content source: the official course page —
 <a href="https://www.udemy.com/course/ielts-band-7-preparation-course/" target="_blank" rel="noopener">udemy.com/course/ielts-band-7-preparation-course</a></p>
-<p>Progress is saved automatically in this browser • Plan runs 11 December 2026 → 11 February 2027</p>
+<p>Progress is saved automatically in this browser • Plan runs 20 December 2026 → 20 February 2027 (exam day)</p>
 </footer>
 </div>
 
@@ -247,59 +232,7 @@ const SECTIONS=${DATA};
 const WEEKS=${WEEKDATA};
 const PARTT=${PARTT};
 const PLAN=${PLANDATA};
-/*AR*/
-const CATCH=${CATCHDATA};
-const CTY={V:"فيديو",Q:"اختبار",P:"تمرين",A:"ملاحظة",R:"role play"};
-const CALL=CATCH.days.flatMap(d=>d.ids);
-let CTOT=0;CALL.forEach(id=>CTOT+=CATCH.items[id][3]);
-function cfmt(iso){return new Date(iso+"T12:00:00").toLocaleDateString("ar-JO-u-nu-latn",{weekday:"long",day:"numeric",month:"long"})}
-function cToday(){const n=new Date();return n.getFullYear()+"-"+String(n.getMonth()+1).padStart(2,"0")+"-"+String(n.getDate()).padStart(2,"0")}
-function setCatch(open){
-document.getElementById("catchup").hidden=!open;
-const b=document.getElementById("catchBtn");b.setAttribute("aria-expanded",String(open));b.classList.toggle("on",open);
-}
-function renderCatch(){
-const host=document.getElementById("catchDays");
-document.getElementById("catchRange").textContent="من "+cfmt(CATCH.days[0].date)+" إلى "+cfmt(CATCH.end)+" • نحو ساعتين يومياً • ترتيب الدورة محفوظ دون قفز";
-document.getElementById("catchEnd").textContent=cfmt(CATCH.end);
-CATCH.days.forEach((d,i)=>{
-let h='<div class="cday" id="cd'+i+'"><div class="cdh"><b>'+cfmt(d.date)+'<span class="ctag" id="ctg'+i+'"></span></b><span class="cmeta">'+d.ids.length+' عناصر • '+d.min+' دقيقة • <span id="cc'+i+'"></span></span></div>';
-d.notes.forEach(n=>h+='<div class="cnote'+(n.charAt(0)==="⏱"?' test':'')+'">'+n+'</div>');
-h+='<ul>';
-d.ids.forEach(id=>{const it=CATCH.items[id];h+='<li data-k="'+id+'"><input type="checkbox" data-k="'+id+'"><span class="cid">'+id+'</span><span class="ctt">'+it[0]+' <small style="color:#7c3aed">'+(CTY[it[2]]||it[2])+'</small></span><span class="cdu">'+(it[1]||"-")+'</span></li>'});
-h+='</ul></div>';
-host.insertAdjacentHTML("beforeend",h);
-});
-document.getElementById("catchBtn").onclick=()=>setCatch(document.getElementById("catchup").hidden);
-document.getElementById("headCatch").onclick=e=>{e.preventDefault();setCatch(true);setTimeout(()=>{const p=document.getElementById("catchup");if(p)p.scrollIntoView({behavior:"smooth"});},60);};
-document.getElementById("catchClose").onclick=()=>{setCatch(false);window.scrollTo({top:0,behavior:"smooth"})};
-if(typeof location!=="undefined"&&location.hash==="#catchup"){setCatch(true);}
-}
-function refreshCatch(){
-const td=cToday();let leftMin=0,doneMin=0,lateN=0,lateMin=0,todayMin=0;
-CATCH.days.forEach((d,i)=>{
-const done=d.ids.filter(id=>state[id]).length,el=document.getElementById("cd"+i);
-document.getElementById("cc"+i).textContent=done+"/"+d.ids.length;
-el.classList.remove("today","done","late");
-const tag=document.getElementById("ctg"+i);tag.className="ctag";tag.textContent="";
-if(done===d.ids.length){el.classList.add("done");tag.classList.add("d");tag.textContent="مكتمل ✓"}
-else if(d.date<td){el.classList.add("late");tag.classList.add("l");tag.textContent="متأخر"}
-else if(d.date===td){el.classList.add("today");tag.classList.add("t");tag.textContent="اليوم"}
-d.ids.forEach(id=>{const m=CATCH.items[id][3];if(state[id])doneMin+=m;else{leftMin+=m;if(d.date<td){lateN++;lateMin+=m}if(d.date===td)todayMin+=m}});
-});
-const first=CALL.find(id=>!state[id]);
-document.getElementById("catchResume").textContent=first||"أنهيت الخطة 🎉";
-document.getElementById("catchResumeT").textContent=first?CATCH.items[first][0]:"";
-const hh=Math.floor(leftMin/60),mm=leftMin%60;
-document.getElementById("catchLeft").textContent=CALL.filter(id=>!state[id]).length+" عنصر • "+(hh?hh+" س ":"")+mm+" د";
-document.getElementById("catchFill").style.width=Math.round(doneMin/CTOT*100)+"%";
-const s=document.getElementById("catchStatus"),t=document.getElementById("catchStatusT"),hint=document.getElementById("catchHint");
-if(!first){s.textContent="تمت الخطة";t.textContent="";hint.textContent="أنهيت خطة اللحاق 🎉"}
-else if(lateN){s.textContent="متأخر عن الخطة";t.textContent=lateN+" عنصر ("+lateMin+" دقيقة) من أيام سابقة";hint.textContent="متأخر: "+lateMin+" دقيقة"}
-else if(td<CATCH.days[0].date){s.textContent="لم تبدأ بعد";t.textContent="تبدأ الخطة "+cfmt(CATCH.days[0].date);hint.textContent=""}
-else{s.textContent="على الخطة ✓";t.textContent=todayMin?"بقي اليوم "+todayMin+" دقيقة":"أنهيت حصة اليوم";hint.textContent=todayMin?"بقي اليوم "+todayMin+" دقيقة":"أنهيت حصة اليوم ✓"}
-}
-/*/AR*/
+
 const KEY="ieltsband7lectrack2026";
 let state={};
 try{state=JSON.parse(localStorage.getItem(KEY)||"{}")}catch(e){state={}}
@@ -357,7 +290,7 @@ const d=new Date(w.s+"T12:00:00");d.setDate(d.getDate()+i);
 let sec=0;ids.forEach(id=>sec+=IMAP[id][6]||0);
 const notes=(p.dayNotes&&p.dayNotes[i])||[];
 const done=ids.filter(id=>state[id]).length;
-h+='<div class="day" id="d'+w.w+'-'+i+'"><div class="dayhd"><b>'+d.toLocaleDateString("en-US",{weekday:"short",day:"numeric",month:"short"})+(notes.some(n=>/^Thursday|^🏆/.test(n))?'<span class="daytag">timed test</span>':'')+'</b><span class="daymeta">'+(ids.length?ids.length+' items • '+Math.round(sec/60)+' min':'test and practice only')+' • <span id="ds'+w.w+'-'+i+'">'+done+'/'+ids.length+'</span></span></div>';
+h+='<div class="day" id="d'+w.w+'-'+i+'"><div class="dayhd"><b>'+d.toLocaleDateString("en-US",{weekday:"short",day:"numeric",month:"short"})+(notes.some(n=>/^Thursday|^🏆/.test(n))?'<span class="daytag">checkpoint</span>':'')+'</b><span class="daymeta">'+(ids.length?ids.length+' items • '+Math.round(sec/60)+' min':'no new lectures')+' • <span id="ds'+w.w+'-'+i+'">'+done+'/'+ids.length+'</span></span></div>';
 if(notes.length)notes.forEach(n=>h+='<p class="daynote">'+n+'</p>');
 h+='<div class="dbar"><i id="dbar'+w.w+'-'+i+'"></i></div><ul class="dlist">';
 ids.forEach(id=>h+=dayRow(id));
@@ -372,7 +305,6 @@ h+='</ul></details>';
 h+='</div>';
 weeksEl.insertAdjacentHTML("beforeend",h);
 });
-renderCatch();
 document.querySelectorAll('input[data-k]').forEach(cb=>cb.addEventListener("change",e=>{
 const k=e.target.dataset.k;
 if(e.target.checked)state[k]=1;else delete state[k];
@@ -412,7 +344,7 @@ const wb=document.getElementById("wb"+p.w);if(wb)wb.style.width=Math.round(dn/al
 const d0=new Date(p.s+"T00:00:00");
 p.days.forEach((ids,i)=>{
 const e=document.getElementById("ds"+p.w+"-"+i);if(e)e.textContent=ids.filter(k=>state[k]).length+"/"+ids.length;
-const bar=document.getElementById("dbar"+p.w+"-"+i);if(bar)bar.style.width=Math.round(ids.filter(k=>state[k]).length/ids.length*100)+"%";
+const bar=document.getElementById("dbar"+p.w+"-"+i);if(bar)bar.style.width=(ids.length?Math.round(ids.filter(k=>state[k]).length/ids.length*100):0)+"%";
 const day=document.getElementById("d"+p.w+"-"+i);
 if(day&&day.classList){
 const dd=new Date(d0.getTime()+i*864e5);
@@ -421,7 +353,6 @@ if(ids.length&&ids.every(k=>state[k]))day.classList.add("done");
 }
 });
 });
-refreshCatch();
 }
 function resetAll(){if(confirm("Reset all lecture progress?")){state={};localStorage.setItem(KEY,"{}");location.reload()}}
 render();

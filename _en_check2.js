@@ -4,11 +4,11 @@ const D = __dirname + '/';
 const f = process.argv[2] || 'index_en2_new.html';
 const out = fs.readFileSync(D + f, 'utf8');
 
-// Arabic is allowed only inside the catch-up panel (marked <!--AR-->…<!--/AR--> and /*AR*/…/*/AR*/)
+// Arabic is allowed only inside the routine link (marked <!--AR-->…<!--/AR--> and /*AR*/…/*/AR*/)
 const outEn = out.replace(/<!--AR-->[\s\S]*?<!--\/AR-->/g, '').replace(/\/\*AR\*\/[\s\S]*?\/\*\/AR\*\//g, '');
-if (/[\u0600-\u06FF]/.test(outEn)) throw new Error('Arabic characters present outside the catch-up panel');
-if (/dir="rtl"/.test(outEn)) throw new Error('rtl present outside the catch-up panel');
-console.log('ENGLISH ONLY: ok (Arabic only inside the catch-up panel)');
+if (/[\u0600-\u06FF]/.test(outEn)) throw new Error('Arabic characters present outside the routine link');
+if (/dir="rtl"/.test(outEn)) throw new Error('rtl present outside the routine link');
+console.log('ENGLISH ONLY: ok (Arabic only inside the routine link)');
 
 const scripts = [...out.matchAll(/<script>([\s\S]*?)<\/script>/g)].map(m => m[1]);
 if (scripts.length !== 2) throw new Error('script blocks=' + scripts.length);
@@ -76,20 +76,23 @@ if (out.indexOf('id="daily"') < 0 || out.indexOf('id="sections"') < 0 || out.ind
 if (out.indexOf('id="weeks"') > out.indexOf('id="parts"')) throw new Error('layout: weeks container must come before the sections container');
 console.log('LAYOUT OK: daily tracking first, 35 sections last');
 
-// equal effort: every normal day within +-25% of the average, test days about half
+// equal effort from 21 Dec to 19 Feb (day 0 = the finished items, last day = exam day): every active day within +-25% of the average
 const eff = {}; S.forEach(s => s.items.forEach(i => eff[i[0]] = i[6]));
-const mins = PLAN.flatMap(p => p.days.map((ids, k) => ({ m: ids.reduce((a, id) => a + eff[id], 0) / 60, test: (p.dayNotes[k] || []).some(n => /^Thursday|^🏆/.test(n)) })));
-const norm = mins.filter(x => !x.test).map(x => x.m), half = mins.filter(x => x.test).map(x => x.m);
+const preIds = new Set(PLAN[0].days[0]);
+const mins = PLAN.flatMap(p => p.days.map(ids => ids.filter(id => !preIds.has(id)).reduce((a, id) => a + eff[id], 0) / 60));
+const norm = mins.slice(1, 62);
 const av = a => a.reduce((x, y) => x + y, 0) / a.length;
+if (norm.some(x => x <= 0)) throw new Error('an empty study day between 21 Dec and 19 Feb');
+if (mins[62] !== 0) throw new Error('exam day must be empty');
 if (Math.min(...norm) < av(norm) * 0.75 || Math.max(...norm) > av(norm) * 1.25) throw new Error('daily load not balanced: ' + Math.min(...norm) + '..' + Math.max(...norm));
-if (Math.max(...half) > av(norm) * 0.75) throw new Error('test days too heavy');
-console.log('BALANCE OK: normal days ' + Math.round(Math.min(...norm)) + '–' + Math.round(Math.max(...norm)) + ' min (avg ' + Math.round(av(norm)) + '), test days ' + Math.round(Math.min(...half)) + '–' + Math.round(Math.max(...half)) + ' min');
-// catch-up panel: hidden behind a button, placed before the daily tracking, 11 day cards, all items belong to the course
-if (out.indexOf('id="catchBtn"') < 0 || out.indexOf('id="catchup"') < 0 || out.indexOf('id="catchBtn"') > out.indexOf('id="daily"')) throw new Error('catch-up button/panel missing or misplaced');
-if (!/id="catchup"[^>]*\bhidden\b/.test(out)) throw new Error('catch-up panel must be hidden by default');
-const CT = JSON.parse(scripts[0].match(/const CATCH=(\{[\s\S]*?\});\nconst CTY/)[1]);
-if (CT.days.length < 5) throw new Error('catch-up days=' + CT.days.length);
-CT.days.flatMap(d => d.ids).forEach(id => { if (!allIds.has(id)) throw new Error('catch-up item not in course: ' + id); });
-if (new Set(CT.days.flatMap(d => d.ids)).size !== CT.days.flatMap(d => d.ids).length) throw new Error('catch-up item twice');
-console.log('CATCH-UP OK: button + hidden panel before the daily tracking, ' + CT.days.length + ' days, ' + CT.days.reduce((a, d) => a + d.ids.length, 0) + ' items, ends ' + CT.end);
+if (!(PLAN[0].days[0].includes('1.1') && PLAN[0].days[0].includes('6.5') && !PLAN[0].days[0].includes('6.6'))) throw new Error('day 0 must hold items 1.1 .. 6.5');
+if (!PLAN[0].days[1].includes('6.6')) throw new Error('6.6 must open the plan on 21 December');
+if (PLAN[0].s !== '2026-12-20' || PLAN[8].e !== '2027-02-20') throw new Error('plan dates wrong');
+console.log('BALANCE OK: study days 21 Dec – 19 Feb ' + Math.round(Math.min(...norm)) + '–' + Math.round(Math.max(...norm)) + ' min (avg ' + Math.round(av(norm)) + '), day 0 = finished items, exam day empty');
+// daily routine link: the old catch-up panel is gone, a link to routine/ replaces it (placed before the daily tracking)
+if (out.indexOf('id="routineBtn"') < 0 || out.indexOf('id="routineBtn"') > out.indexOf('id="daily"')) throw new Error('routine link missing or misplaced');
+if (!/id="routineBtn"[^>]*href="routine\/"|href="routine\/"[^>]*id="routineBtn"/.test(out)) throw new Error('routine link has no href routine/');
+if (!/id="headRoutine"/.test(out) && !/href="routine\/" id="headRoutine"/.test(out)) throw new Error('header routine link missing');
+if (/id="catchBtn"|id="catchup"|const CATCH=/.test(out)) throw new Error('old catch-up panel still present');
+console.log('ROUTINE LINK OK: header link + button to routine/, old catch-up panel removed');
 console.log('ALL CHECKS PASSED');
