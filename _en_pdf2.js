@@ -27,10 +27,7 @@ const TYPE = { V: 'video', Q: 'quiz', P: 'practice', A: 'note', R: 'role play' }
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
 const idMap = {}; secs.forEach(s => s.items.forEach(i => idMap[i.id] = i));
-const CAT = require(D + '_catchup.js');            // Arabic catch-up panel data (dates, ids, minutes, notes)
-const CDAYS = ['الأحد', 'الاثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة', 'السبت'];
-const cdate = iso => { const d = new Date(iso + 'T00:00:00Z'); return d.getUTCFullYear() + '/' + String(d.getUTCMonth() + 1).padStart(2, '0') + '/' + String(d.getUTCDate()).padStart(2, '0') + ' (' + CDAYS[d.getUTCDay()] + ')'; };
-const DNAME = ['Friday', 'Saturday', 'Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday'];
+const DNAME = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
 const TYPE_LABEL = t => TYPE[t] || t;
 const cellItems = ids => ids.map(id => '<b>' + id + '</b> ' + esc(idMap[id].t) + ' <i>(' + (idMap[id].d === '-' ? '—' : idMap[id].d) + ', ' + TYPE_LABEL(idMap[id].ty) + ')</i>').join('<br>');
 const mdItems = ids => ids.map(id => ' **' + id + '** ' + idMap[id].t + ' (' + (idMap[id].d === '-' ? '—' : idMap[id].d) + ', ' + TYPE_LABEL(idMap[id].ty) + ')').join('<br>');
@@ -38,29 +35,23 @@ const mdItems = ids => ids.map(id => ' **' + id + '** ' + idMap[id].t + ' (' + (
 // ---------- Markdown ----------
 let md = '# IELTS Band 7+ Complete Prep Course — full syllabus and lecture tracker\n\n';
 md += '**Keino Campbell, Esq.** • 35 sections • 8 parts • 582 items (440 videos, 45 notes, 46 quizzes, 30 practice tasks, 21 role plays) • 97 h 29 min of content • ⭐ 4.6 (49,585 ratings) • 👥 271,754 students\n\n';
-md += 'Plan: Friday 11 December 2026 → Friday 11 February 2027 (9 weeks) • Live tracker: https://almalli.github.io/ielts-band7-plan/\n\n';
+md += 'Plan: Sunday 20 December 2026 → Saturday 20 February 2027 = exam day (9 weeks; restarted on 20 December, items 1.1 – 6.5 already finished) • Live tracker: https://almalli.github.io/ielts-band7-plan/\n\n';
 md += '## 9-week timetable\n\n| Week | Dates | Hours | What you must deliver |\n|---|---|---|---|\n';
 WEEKS.forEach(w => { md += '| ' + w.w + ' | ' + w.r + ' | ' + w.h + ' | ' + w.items.join(' — ') + ' |\n'; });
-md += '\n## Day-by-day plan (Friday → Thursday)\n\n';
+md += '\n## Day-by-day plan (Sunday → Saturday)\n\n';
 DP.forEach(p => {
   const wk = WEEKS.find(x => x.w === p.w);
   md += '\n### Week ' + p.w + ' — ' + wk.r + '\n\n| Day | Time | What to study |\n|---|---|---|\n';
   p.days.forEach((ids, i) => {
     const mins = ids.reduce((a, id) => a + effSec(id), 0);
     const notes = (p.dayNotes[i] || []).join(' — ');
-    md += '| **' + DNAME[i] + '** | ' + (ids.length ? Math.round(mins / 60) + ' min' : 'test only') +
+    md += '| **' + DNAME[i] + '** | ' + (ids.includes('1.1') ? 'already done' : ids.length ? Math.round(mins / 60) + ' min' : 'no new lectures') +
       ' | ' + (notes ? '*' + notes + '*<br>' : '') + mdItems(ids) + ' |\n';
   });
   if (p.buf.length) md += '| **optional buffer** | ' + p.buf.length + ' items | ' + mdItems(p.buf) + ' |\n';
 });
 
-md += '\n## Catch-up panel (خطة اللحاق)\n\n';
-md += 'Arabic panel in the live site (opened by the "Catch-up plan" button) — ' + CAT.days.length +
-  ' days, ' + CAT.days.reduce((a, d) => a + d.ids.length, 0) + ' items, until ' + CAT.end + '.\n\n';
-CAT.days.forEach(d => {
-  md += '- **' + cdate(d.date) + '** — ' + d.ids.length + ' عناصر • ' + d.min + ' دقيقة • ' +
-    d.ids.map(id => id + ' ' + CAT.items[id][0]).join('، ') + '\n';
-});
+md += '\n## Daily routine\n\nThe full daily routine (course lectures + 10 words + outside practice + grammar + writing, day by day, with checkboxes) is on the live site: https://almalli.github.io/ielts-band7-plan/routine/\n';
 
 md += '\n## All 35 sections with every lecture\n\n';
 md += 'Sections marked [optional] can be dropped when you are short of time.\n\n';
@@ -81,11 +72,11 @@ console.log('MD done', md.length, 'chars');
 // ---------- HTML for PDF ----------
 let h = '<h1>IELTS Band 7+ Complete Prep Course — full syllabus and lecture tracker</h1>';
 h += '<p class="meta">Keino Campbell, Esq. • 35 sections • 8 parts • 582 items: 440 videos, 45 notes, 46 quizzes, 30 practice tasks, 21 role plays • 97 h 29 min of content • ⭐ 4.6 (49,585 ratings) • 👥 271,754 students</p>';
-h += '<p class="meta">Plan: Friday 11 December 2026 → Friday 11 February 2027 (9 weeks) • Interactive tracker: almalli.github.io/ielts-band7-plan</p>';
+h += '<p class="meta">Plan: Sunday 20 December 2026 → Saturday 20 February 2027 = exam day (9 weeks; restarted on 20 December, items 1.1 – 6.5 already finished) • Interactive tracker: almalli.github.io/ielts-band7-plan</p>';
 h += '<h2>9-week timetable</h2><table><tr><th>Week</th><th>Dates</th><th>Hours</th><th>What you must deliver</th></tr>';
 WEEKS.forEach(w => { h += '<tr><td><b>' + w.w + '</b></td><td>' + w.r + '</td><td>' + w.h + '</td><td>' + w.items.map(esc).join('<br>') + '</td></tr>'; });
 h += '</table>';
-h += '<h2>Day-by-day plan (Friday → Thursday)</h2>';
+h += '<h2>Day-by-day plan (Sunday → Saturday)</h2>';
 h += '<p class="meta">Every lecture of the course appears in exactly one day. Rows marked <b>optional buffer</b> can be skipped.</p>';
 DP.forEach(p => {
   const wk = WEEKS.find(x => x.w === p.w);
@@ -93,22 +84,13 @@ DP.forEach(p => {
   p.days.forEach((ids, i) => {
     const mins = ids.reduce((a, id) => a + effSec(id), 0);
     const notes = (p.dayNotes[i] || []).join(' — ');
-    h += '<tr><td><b>' + DNAME[i] + '</b></td><td>' + (ids.length ? Math.round(mins / 60) + ' min' : 'test only') +
+    h += '<tr><td><b>' + DNAME[i] + '</b></td><td>' + (ids.includes('1.1') ? 'already done' : ids.length ? Math.round(mins / 60) + ' min' : 'no new lectures') +
       '</td><td>' + (notes ? '<i>' + esc(notes) + '</i><br>' : '') + cellItems(ids) + '</td></tr>';
   });
   if (p.buf.length) h += '<tr><td><b>optional buffer</b></td><td>' + p.buf.length + ' items</td><td>' + cellItems(p.buf) + '</td></tr>';
   h += '</table>';
 });
-h += '<h2 class="arh">Catch-up panel <span class="arright" dir="rtl">خطة اللحاق</span></h2>';
-h += '<p class="meta">Arabic catch-up panel on the live site (button "Catch-up plan"): ' + CAT.days.length +
-  ' days • ' + CAT.days.reduce((a, d) => a + d.ids.length, 0) + ' items • ends ' + CAT.end + '</p>';
-h += '<table dir="rtl"><tr><th>اليوم</th><th>العناصر</th><th>المدة</th><th>ما يُطلب</th></tr>';
-CAT.days.forEach(d => {
-  h += '<tr><td>' + cdate(d.date) + '</td><td dir="ltr">' + d.ids.join(', ') + '</td><td dir="ltr">' + d.min + '</td><td>' +
-    d.ids.map(id => '<b dir="ltr">' + id + '</b> ' + esc(CAT.items[id][0]) + ' <i>(' + (CAT.items[id][1] === '-' ? '—' : CAT.items[id][1]) + ')</i>').join('<br>') +
-    (d.notes.length ? '<br><i>' + esc(d.notes.join(' — ')) + '</i>' : '') + '</td></tr>';
-});
-h += '</table>';
+h += '<h2>Daily routine</h2><p class="meta">The full daily routine (course lectures + 10 words + outside practice + grammar + writing, day by day, with checkboxes) is on the live site: almalli.github.io/ielts-band7-plan/routine/</p>';
 h += '<h2>All 35 sections with every lecture</h2>';
 h += '<p class="meta">Tick each box when a lecture is finished. Sections marked <b>[optional]</b> can be dropped when you are short of time.</p>';
 secs.forEach(s => {

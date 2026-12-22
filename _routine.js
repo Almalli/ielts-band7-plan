@@ -1,6 +1,6 @@
 // Daily routine plan (Arabic): course from AFTER (equal effort to END), vocab 61 days, grammar L0->L1 (2/day), writing L1->L2 (2/day), outside practice by course section.
 const fs = require('fs'), D = __dirname + '/';
-const AFTER = '6.5', TODAY = '2026-12-20', C_START = '2026-12-21', END = '2027-02-19', EXAM = '2027-02-20';
+const AFTER = '6.5', TODAY = '2026-12-20', C_START = '2026-12-21', S_START = '2026-12-22', V_END = '2027-02-18', END = '2027-02-19', EXAM = '2027-02-20';
 const EST = { P: 20, R: 10, Q: 3, A: 1, V: 0 };
 const BUF = [16, 18, 19, 20, 21, 22, 23, 25, 26, 27, 35];
 const toMin = d => { const m = String(d).split(':').map(Number); return m.length === 2 && !isNaN(m[0]) ? m[0] + m[1] / 60 : 0; };
@@ -42,36 +42,38 @@ const SKILL = s => s <= 12 ? 'استماع' : s <= 22 ? 'قراءة' : s <= 29 ?
 // video streams: 2 per day, level after level
 function stream(levels, perDay, iso) {
   const all = levels.flatMap(L => Array.from({ length: L.n }, (_, j) => ({ lv: L.name, ep: j + 1, n: L.n })));
-  const idx = Math.round((new Date(iso) - new Date(TODAY)) / 864e5) * perDay;
-  const today = all.slice(idx, idx + perDay);
+  const idx = Math.round((new Date(iso) - new Date(S_START)) / 864e5) * perDay;
+  if (idx < 0) return null;
+  const today = all.slice(idx, idx + perDay).map((x, j) => ({ ...x, k: idx + j }));
   return today.length ? today : null;
 }
 const GRAM = [{ name: 'قواعد المستوى صفر', n: 27, url: 'https://www.youtube.com/playlist?list=PLsfK9oYeH39RzxfkUs4LKMo7vTQ3D-ueG' }, { name: 'قواعد المستوى الأول', n: 24, url: 'https://www.youtube.com/playlist?list=PLzg5WQs_3Uon2cPXlgb4hAXdbtxBf9_CI' }];
 const WRIT = [{ name: 'كتابة المستوى الأول', n: 12, url: 'https://www.youtube.com/playlist?list=PL6aRkNFDyD9cl9IfUgTsJAKxAWRUzCl8t' }, { name: 'كتابة المستوى الثاني', n: 10, url: 'https://www.youtube.com/playlist?list=PLamMj3yT_F0fPMYXT35x7_ABX2rPSnMHM' }];
 const fmtEp = a => a ? a.map(x => x.lv + ' ' + x.ep + '/' + x.n).join(' + ') : '—';
+const vocabDays = Math.round((new Date(V_END) - new Date(S_START)) / 864e5) + 1;
 const out = []; const total = Math.round((new Date(END) - new Date(TODAY)) / 864e5) + 1;
 for (let n = 0; n < total; n++) {
   const iso = day(TODAY, n);
   const ci = iso >= C_START ? cdays[n - 1] : null;
   const last = ci && ci.length ? ci[ci.length - 1] : items.find(i => i.id === AFTER);
-  const vd = n + 1; const vocab = vd <= 61 ? { day: vd, cycle: vd <= 24 ? 1 : vd <= 48 ? 2 : 3, cat: ((vd - 1) % 24) + 1 } : null;
+  const vd = Math.round((new Date(iso) - new Date(S_START)) / 864e5) + 1; const vocab = vd >= 1 && vd <= vocabDays ? { day: vd, cycle: vd <= 24 ? 1 : vd <= 48 ? 2 : 3, cat: ((vd - 1) % 24) + 1 } : null;
   out.push({ date: iso, n: n + 1,
     course: ci ? { from: ci[0].id, to: ci[ci.length - 1].id, ids: ci.map(i => i.id), min: Math.round(ci.reduce((a, i) => a + i.e, 0)), secs: [...new Set(ci.map(i => i.sec))] } : { done: 'أنهيت اليوم حتى ' + AFTER },
     vocab, practice: { skill: SKILL(last.sec), task: practice(last), basis: last.id },
     grammar: stream(GRAM, 2, iso), writing: stream(WRIT, 2, iso) });
 }
-fs.writeFileSync(D + 'routine.json', JSON.stringify({ exam: EXAM, perDay: Math.round(per), coreMin: Math.round(tot), days: out, grammar: GRAM, writing: WRIT }, null, 1));
+fs.writeFileSync(D + 'routine.json', JSON.stringify({ exam: EXAM, streamStart: S_START, vocabDays, perDay: Math.round(per), coreMin: Math.round(tot), days: out, grammar: GRAM, writing: WRIT }, null, 1));
 // markdown
 const dn = iso => ['الأحد', 'الاثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة', 'السبت'][new Date(iso + 'T12:00:00Z').getUTCDay()];
 const dd = iso => { const [y, m, d] = iso.split('-'); return +d + '/' + +m + '/' + y; };
 let md = '# خطة الروتين اليومي — IELTS (الهدف 6)\n\nمن ' + dd(TODAY) + ' إلى ' + dd(END) + ' • الاختبار ' + dd(EXAM) + '\n\n';
 md += '**ترتيب كل يوم:** 1) محتوى الدورة ← 2) عشر كلمات من موقع المفردات ← 3) تدريب خارجي من موقع الاختبارات المجانية ← 4) حلقتا قواعد ← 5) حلقتا كتابة\n\n';
-md += '- محتوى الدورة: من ' + core[0].id + ' حتى النهاية (الأقسام الأساسية فقط)، نحو ' + Math.round(per) + ' دقيقة يومياً بجهد متساوٍ.\n- المفردات: https://almalli.github.io/vocab-plan/ — فئة واحدة (10 كلمات) يومياً، دورتان كاملتان ثم دورة ثالثة جزئية، 61 يوماً (حتى 18/2).\n- التدريب الخارجي: https://almalli.github.io/ielts-free-tests/ — حسب القسم الذي وصلته في الدورة ذلك اليوم.\n';
+md += '- محتوى الدورة: من ' + core[0].id + ' حتى النهاية (الأقسام الأساسية فقط)، نحو ' + Math.round(per) + ' دقيقة يومياً بجهد متساوٍ.\n- المفردات: https://almalli.github.io/vocab-plan/ — فئة واحدة (10 كلمات) يومياً، دورتان كاملتان ثم دورة ثالثة جزئية، ' + vocabDays + ' يوماً (من 22/12 حتى 18/2).\n- التدريب الخارجي: https://almalli.github.io/ielts-free-tests/ — حسب القسم الذي وصلته في الدورة ذلك اليوم.\n';
 GRAM.concat(WRIT).forEach(L => md += '- ' + L.name + ' (' + L.n + ' حلقة): ' + L.url + '\n');
 md += '\n| # | اليوم | الدورة | المفردات | التدريب الخارجي | القواعد | الكتابة |\n|---|---|---|---|---|---|---|\n';
 out.forEach(o => {
   const c = o.course.done ? o.course.done : o.course.from + ' ← ' + o.course.to + ' (' + o.course.ids.length + ' عناصر، ' + o.course.min + ' د)';
-  const v = o.vocab ? 'الفئة ' + o.vocab.cat + ' (اليوم ' + o.vocab.day + '/61)' : '—';
+  const v = o.vocab ? 'الفئة ' + o.vocab.cat + ' (اليوم ' + o.vocab.day + '/' + vocabDays + ')' : '—';
   md += '| ' + o.n + ' | ' + dn(o.date) + ' ' + dd(o.date) + ' | ' + c + ' | ' + v + ' | ' + o.practice.task + ' | ' + fmtEp(o.grammar) + ' | ' + fmtEp(o.writing) + ' |\n';
 });
 md += '| — | ' + dn(EXAM) + ' ' + dd(EXAM) + ' | **يوم الاختبار** | | | | |\n';

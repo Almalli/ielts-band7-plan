@@ -90,6 +90,8 @@ const VOC="https://almalli.github.io/vocab-plan/",TESTS="https://almalli.github.
 let M={},R={};
 try{M=JSON.parse(localStorage.getItem(MAINKEY)||"{}")}catch(e){M={}}
 try{R=JSON.parse(localStorage.getItem(RKEY)||"{}")}catch(e){R={}}
+// old ticks were stored by day (from 20/12); move them to the item itself so they survive the redistribution
+if(!R._v2){Object.keys(R).forEach(key=>{const m=key.match(/^d(\d+)-(v|g|w)(\d?)$/);if(!m)return;const i=+m[1];R[m[2]==='v'?'v'+i:m[2]+(2*i+ +m[3])]=1;delete R[key]});R._v2=1;try{localStorage.setItem(RKEY,JSON.stringify(R))}catch(e){}}
 function save(){try{localStorage.setItem(MAINKEY,JSON.stringify(M));localStorage.setItem(RKEY,JSON.stringify(R))}catch(e){}}
 function esc(s){return String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))}
 function fd(iso){const p=iso.split("-");return +p[2]+"/"+ +p[1]+"/"+p[0]}
@@ -98,10 +100,10 @@ function todayIso(){const n=new Date();return n.getFullYear()+"-"+String(n.getMo
 function dayTasks(d,i){
 const t=[];
 if(d.course.ids)d.course.ids.forEach(id=>t.push({k:"m:"+id,m:1}));
-if(d.vocab)t.push({k:"d"+i+"-v"});
+if(d.vocab)t.push({k:"v"+(d.vocab.day-1)});
 t.push({k:"d"+i+"-p"});
-if(d.grammar)d.grammar.forEach((x,j)=>t.push({k:"d"+i+"-g"+j}));
-if(d.writing)d.writing.forEach((x,j)=>t.push({k:"d"+i+"-w"+j}));
+if(d.grammar)d.grammar.forEach(x=>t.push({k:"g"+x.k}));
+if(d.writing)d.writing.forEach(x=>t.push({k:"w"+x.k}));
 return t;
 }
 function isOn(t){return t.m?!!M[t.k.slice(2)]:!!R[t.k]}
@@ -114,11 +116,11 @@ if(d.course.ids){
 h+='<div class="t"><span class="n">1</span><div class="x"><b>محتوى الدورة</b> — من '+d.course.from+' إلى '+d.course.to+' ('+d.course.ids.length+' عناصر، نحو '+d.course.min+' دقيقة)</div></div>';
 d.course.ids.forEach(id=>{const it=ITEMS[id];h+='<div class="t sub"><input type="checkbox" data-m="'+id+'"><div class="x"><span class="cid">'+id+'</span><b class="ett">'+esc(it[0])+'</b> <small style="display:inline">'+esc(it[1]||"")+'</small></div></div>'});
 }else h+=step(1,'<b>محتوى الدورة</b> — '+esc(d.course.done)+' ✓',null,true);
-if(d.vocab)h+=step(2,'<b>المفردات</b> — عشر كلمات من الفئة '+d.vocab.cat+' (اليوم '+d.vocab.day+' من 61) <a href="'+VOC+'" target="_blank" rel="noopener">▶ افتح الموقع</a>','d'+i+'-v');
-else h+=step(2,'<b>المفردات</b> — انتهت الخمسون يوماً ✓',null,true);
+if(d.vocab)h+=step(2,'<b>المفردات</b> — عشر كلمات من الفئة '+d.vocab.cat+' (اليوم '+d.vocab.day+' من '+DATA.vocabDays+') <a href="'+VOC+'" target="_blank" rel="noopener">▶ افتح الموقع</a>','v'+(d.vocab.day-1));
+else h+=step(2,'<b>المفردات</b> — '+(d.date<DATA.streamStart?'تبدأ يوم '+fd(DATA.streamStart):'انتهت أيام المفردات ✓'),null,true);
 h+=step(3,'<b>التدريب الخارجي ('+esc(d.practice.skill)+')</b> — '+esc(d.practice.task)+'<small>على أساس القسم '+d.practice.basis+' من الدورة</small><a href="'+TESTS+'" target="_blank" rel="noopener">▶ افتح الاختبارات المجانية</a>','d'+i+'-p');
-if(d.grammar)d.grammar.forEach((x,j)=>{h+=step(j?'':4,epHtml(x),'d'+i+'-g'+j)});else h+=step(4,'<b>القواعد</b> — لا حلقات في هذا اليوم',null,true);
-if(d.writing)d.writing.forEach((x,j)=>{h+=step(j?'':5,epHtml(x),'d'+i+'-w'+j)});else h+=step(5,'<b>كورس الكتابة</b> — لا حلقات في هذا اليوم',null,true);
+if(d.grammar)d.grammar.forEach((x,j)=>{h+=step(j?'':4,epHtml(x),'g'+x.k)});else h+=step(4,'<b>القواعد</b> — لا حلقات في هذا اليوم',null,true);
+if(d.writing)d.writing.forEach((x,j)=>{h+=step(j?'':5,epHtml(x),'w'+x.k)});else h+=step(5,'<b>كورس الكتابة</b> — لا حلقات في هذا اليوم',null,true);
 return h+'</div></details>';
 }
 function build(){
